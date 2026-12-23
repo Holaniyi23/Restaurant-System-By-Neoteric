@@ -544,7 +544,7 @@ export default function CheckoutPage() {
                   </div>
                 )}
                 <div className="flex items-center justify-between gap-4">
-                  <dt className="text-[#5d5549]">Tax ({Math.round(RESTAURANT.taxRate * 100)}%)</dt>
+                  <dt className="text-[#5d5549]">Tax ({Math.round(RESTAURANT.taxRate * 10000) / 100}%)</dt>
                   <dd className="font-medium text-[#1e2923]">{formatCents(totals.taxCents)}</dd>
                 </div>
                 <div className="flex items-center justify-between gap-4">
