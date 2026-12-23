@@ -110,7 +110,7 @@ export interface ComboDeal {
 
 export interface CartItem {
   id: string;
-  menuItemId: string;
+  menuItemId?: string;
   name: string;
   quantity: number;
   unitPrice: Money;
@@ -118,6 +118,7 @@ export interface CartItem {
   modifiers: ModifierOption[];
   specialInstructions: string | null;
   subtotal: Money;
+  lineTotal?: Money;
 }
 
 export interface Cart {

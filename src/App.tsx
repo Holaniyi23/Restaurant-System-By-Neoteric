@@ -13,6 +13,7 @@ import CartPage from "./features/customer/pages/CartPage";
 import CheckoutPage from "./features/customer/pages/CheckoutPage";
 import AccountPage from "./features/customer/pages/AccountPage";
 import OrderTrackingPage from "./features/customer/pages/OrderTrackingPage";
+import ReservationsPage from "./features/customer/pages/ReservationsPage";
 
 // Admin pages
 import AdminDashboard from "./features/admin/pages/Dashboard";
@@ -60,6 +61,7 @@ function App() {
               <Route path="product/:id" element={<ProductDetailsPage />} />
               <Route path="cart" element={<CartPage />} />
               <Route path="checkout" element={<CheckoutPage />} />
+              <Route path="reservations" element={<ReservationsPage />} />
               <Route path="account" element={<AccountPage />} />
               <Route path="track-order/:id" element={<OrderTrackingPage />} />
             </Route>

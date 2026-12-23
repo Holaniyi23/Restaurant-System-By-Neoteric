@@ -1,180 +1,252 @@
-import { cn } from "@/utils/helpers";
+import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Trash2, Plus, Minus, Truck, CreditCard, MapPin, Clock } from "lucide-react";
-import { Button } from "@/components/ui/Button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
-import { Input } from "@/components/ui/Input";
-import { formatCurrency } from "@/utils/helpers";
-import { RESTAURANT } from "@/data/mockData";
+import { ArrowLeft, ArrowRight, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { useDemoState } from "@/app/DemoStateContext";
+import { MenuItemImage } from "@/components/customer/MenuItemImage";
+import { Button } from "@/components/ui/Button";
+import { RESTAURANT } from "@/data/mockData";
+import { calculateCartTotals } from "@/utils/cartPricing";
+import { formatCents, formatCurrency } from "@/utils/helpers";
 
 export default function CartPage() {
   const { cart, updateCartQuantity, removeFromCart, setCartOrderType, clearCart } = useDemoState();
   const navigate = useNavigate();
+  const totals = calculateCartTotals(cart, RESTAURANT);
 
-  const taxRate = RESTAURANT.taxRate;
-  const subtotal = cart.items.reduce((sum, item) => sum + item.subtotal, 0);
-  const tax = subtotal * taxRate;
-  const deliveryFee = RESTAURANT.deliveryFee;
-  const discount = 0;
-  const serviceCharge = 0;
-  const total = subtotal + tax + deliveryFee + serviceCharge - discount;
+  useEffect(() => {
+    if (!cart.orderType) setCartOrderType("delivery");
+  }, [cart.orderType, setCartOrderType]);
 
   if (cart.items.length === 0) {
     return (
-      <div className="min-h-screen bg-gray-50 text-shadow flex flex-col items-center justify-center py-20">
-        <div className="text-gray-400 text-6xl mb-6">🛒</div>
-        <h2 className="text-2xl font-bold text-navy-900 mb-2">Your cart is empty</h2>
-        <p className="text-gray-600 mb-8">Looks like you haven't added anything yet.</p>
-        <Link to="/menu" className="px-8 py-3 bg-navy-900 text-white rounded-xl font-medium hover:bg-navy-800">
-          Browse Menu
-        </Link>
+      <div className="bg-[#f8f2e8]">
+        <section className="mx-auto flex min-h-[70vh] max-w-3xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6 lg:px-8">
+          <span className="grid h-20 w-20 place-items-center rounded-full bg-[#ece2d2] text-[#8a5a36]">
+            <ShoppingBag className="h-8 w-8" />
+          </span>
+          <p className="mt-8 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8a5a36]">Your cart</p>
+          <h1 className="mt-4 font-serif text-4xl leading-tight text-[#1e2923] sm:text-5xl">Your cart is empty.</h1>
+          <p className="mt-4 max-w-md text-base leading-7 text-[#554d41]">
+            When you are ready, browse the menu and add a few plates. Everything stays here as you shop.
+          </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Link
+              to="/menu"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1e2923] px-7 py-3.5 text-sm font-semibold text-[#f7f1e6] transition-colors hover:bg-[#314035]"
+            >
+              Browse the menu
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/reservations"
+              className="inline-flex items-center justify-center rounded-full border border-[#cdbb9f] px-7 py-3.5 text-sm font-semibold text-[#1e2923] transition-colors hover:border-[#1e2923]"
+            >
+              Reserve a table
+            </Link>
+          </div>
+        </section>
       </div>
     );
   }
 
+  const isDelivery = cart.orderType !== "pickup";
+
   return (
-    <div className="min-h-screen bg-gray-50 text-shadow">
-      <nav className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-6 py-3">
-          <Link to="/menu" className="flex items-center gap-2 text-sm text-gray-600 hover:text-navy-900">
-            <span className="h-4 w-4">←</span> Back to Menu
-          </Link>
+    <div className="bg-[#f8f2e8]">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <Link to="/menu" className="inline-flex items-center gap-2 text-sm font-medium text-[#5d5549] hover:text-[#1e2923]">
+              <ArrowLeft className="h-4 w-4" /> Back to menu
+            </Link>
+            <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8a5a36]">Your cart</p>
+            <h1 className="mt-3 font-serif text-4xl leading-tight text-[#1e2923] sm:text-5xl">
+              {totals.itemCount} {totals.itemCount === 1 ? "item" : "items"}
+            </h1>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              if (window.confirm("Clear your entire cart?")) clearCart();
+            }}
+            className="self-start text-sm font-medium text-[#7c7163] underline-offset-4 hover:text-[#8a2f2f] hover:underline sm:self-auto"
+          >
+            Clear cart
+          </button>
         </div>
-      </nav>
 
-      <div className="max-w-7xl mx-auto px-6 py-12">
-        <div className="grid lg:grid-cols-3 gap-8">
-          <main className="lg:col-span-2">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-navy-900">Your Cart</h2>
-              <span className="text-sm text-gray-500">{cart.items.length} item(s)</span>
-            </div>
+        <div className="mt-8 grid gap-8 lg:grid-cols-[1.5fr_0.9fr] lg:items-start">
+          <div>
+            <div className="divide-y divide-[#dfd2bf] border-y border-[#dfd2bf]">
+              {cart.items.map((item) => {
+                const line = totals.lineItems.find((entry) => entry.lineKey === item.id);
+                const lineTotalCents = line?.lineTotalCents ?? Math.round((item.unitPrice ?? 0) * item.quantity * 100);
+                return (
+                  <article key={item.id} className="grid gap-4 py-6 sm:grid-cols-[110px_1fr_auto] sm:gap-5">
+                    <MenuItemImage
+                      itemId={item.menuItemId ?? item.id}
+                      alt={item.name}
+                      className="h-28 w-full sm:h-24"
+                    />
 
-            <div className="space-y-4">
-              {cart.items.map((item) => (
-                <Card key={item.id} className="p-4">
-                  <div className="flex gap-4">
-                    <div className="h-20 w-20 rounded-lg bg-gray-100 flex items-center justify-center">
-                      <span className="text-gray-400">🍽️</span>
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex justify-between items-start">
-                        <h3 className="text-lg font-bold text-navy-900">{item.name}</h3>
+                    <div className="min-w-0">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="min-w-0">
+                          <h2 className="font-serif text-2xl leading-tight text-[#1e2923]">{item.name}</h2>
+                          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[#7c7163]">
+                            {item.size && <span>Size: {item.size.name}</span>}
+                            {item.size && item.modifiers.length > 0 && <span aria-hidden="true">·</span>}
+                            {item.modifiers.length > 0 && (
+                              <span>Modifiers: {item.modifiers.map((modifier) => modifier.name).join(", ")}</span>
+                            )}
+                          </div>
+                          {item.specialInstructions && (
+                            <p className="mt-2 text-sm italic text-[#5d5549]">Note: {item.specialInstructions}</p>
+                          )}
+                          <p className="mt-2 text-sm text-[#5d5549]">
+                            Unit price: {formatCurrency(item.unitPrice)}
+                          </p>
+                        </div>
                         <button
+                          type="button"
                           onClick={() => removeFromCart(item.id)}
-                          className="p-1 text-gray-400 hover:text-red-500"
+                          className="grid h-9 w-9 shrink-0 place-items-center text-[#8a7a66] transition-colors hover:bg-[#efe4d4] hover:text-[#8a2f2f]"
+                          aria-label={`Remove ${item.name} from cart`}
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
-                      {item.size && (
-                        <p className="text-sm text-gray-500 mb-2">Size: {item.size.name}</p>
-                    )}
-                      {item.modifiers.length > 0 && (
-                        <p className="text-sm text-gray-600 mb-2">
-                          {item.modifiers.map((m: any) => m.name).join(", ")}
-                        </p>
-                      )}
-                      {item.specialInstructions && (
-                        <p className="text-sm text-gray-600 italic mb-2">Note: {item.specialInstructions}</p>
-                      )}
-                      <div className="flex items-center gap-4">
-                        <button
-                          onClick={() => updateCartQuantity(item.id, Math.max(1, (item.quantity || 1) - 1))}
-                          className="p-2 bg-white border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50"
-                        >
-                          <Minus className="h-4 w-4" />
-                        </button>
-                        <span className="font-medium text-gray-900">{item.quantity}</span>
-                        <button
-                          onClick={() => updateCartQuantity(item.id, (item.quantity || 1) + 1)}
-                          className="p-2 bg-white border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50"
-                        >
-                          <Plus className="h-4 w-4" />
-                        </button>
-                        <span className="font-bold text-navy-900">{formatCurrency(item.subtotal * item.quantity)}</span>
+
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+                        <div className="flex items-center border border-[#cdbb9f] bg-white">
+                          <button
+                            type="button"
+                            onClick={() => updateCartQuantity(item.id, item.quantity - 1)}
+                            className="grid h-11 w-11 place-items-center text-[#2b2a25] transition-colors hover:bg-[#f0e6d6]"
+                            aria-label={`Decrease quantity of ${item.name}`}
+                          >
+                            <Minus className="h-4 w-4" />
+                          </button>
+                          <span className="w-10 text-center font-medium text-[#1e2923]" aria-live="polite">
+                            {item.quantity}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => updateCartQuantity(item.id, item.quantity + 1)}
+                            className="grid h-11 w-11 place-items-center text-[#2b2a25] transition-colors hover:bg-[#f0e6d6]"
+                            aria-label={`Increase quantity of ${item.name}`}
+                          >
+                            <Plus className="h-4 w-4" />
+                          </button>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-serif text-xl text-[#1e2923]">{formatCents(lineTotalCents)}</p>
+                          <p className="text-xs text-[#7c7163]">Line total</p>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </Card>
-              ))}
+                  </article>
+                );
+              })}
             </div>
-          </main>
 
-          <aside className="lg:col-span-1">
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg">Order Summary</CardTitle>
-              </CardHeader>
-              <CardContent className="p-0">
-                <div className="space-y-4 p-6">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Subtotal</span>
-                    <span>{formatCurrency(subtotal)}</span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Tax ({Math.round(taxRate * 100)}%)</span>
-                    <span>{formatCurrency(tax)}</span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Delivery Fee</span>
-                    <span>{formatCurrency(deliveryFee)}</span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Service Charge</span>
-                    <span>{formatCurrency(serviceCharge)}</span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Discount</span>
-                    <span>-{formatCurrency(discount)}</span>
-                  </div>
-                  <div className="border-t pt-4 flex justify-between text-lg font-bold text-navy-900">
-                    <span>Total</span>
-                    <span>{formatCurrency(total)}</span>
-                  </div>
-                </div>
-              </CardContent>
-              <div className="p-6 border-t border-gray-200">
-                <div className="space-y-3">
-                  <div>
-                    <p className="text-xs font-medium text-gray-500 uppercase mb-2">Order Type</p>
-                    <button
-                      onClick={() => setCartOrderType("delivery")}
-                      className={cn(
-                        "w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-colors",
-                        "bg-gray-100 border-gray-200 text-gray-700"
-                      )}
-                    >
-                      <span className="flex items-center gap-2">
-                        <Truck className="h-4 w-4" /> Delivery
-                      </span>
-                    </button>
-                    <button
-                      onClick={() => setCartOrderType("pickup")}
-                      className={cn(
-                        "w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-colors mt-2",
-                        "bg-white border-gray-200 text-gray-700 hover:bg-gray-50"
-                      )}
-                    >
-                      <span className="flex items-center gap-2">
-                        <MapPin className="h-4 w-4" /> Pickup
-                      </span>
-                    </button>
-                  </div>
-                  <Button
-                    onClick={() => navigate("/checkout")}
-                    className="w-full py-3 bg-navy-900 text-white font-medium hover:bg-navy-800 transition-colors"
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-[#5d5549]">Need to change something? Adjust quantities or remove items.</p>
+              <Link to="/menu" className="text-sm font-semibold text-[#1e2923] underline-offset-4 hover:underline">
+                Add more items
+              </Link>
+            </div>
+          </div>
+
+          <aside className="border border-[#d8c7ae] bg-[#fbf7ee] lg:sticky lg:top-24">
+            <div className="p-5 sm:p-6">
+              <h2 className="font-serif text-2xl text-[#1e2923]">Order summary</h2>
+
+              <div className="mt-5 grid gap-2">
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setCartOrderType("delivery")}
+                    aria-pressed={isDelivery}
+                    className={`px-4 py-3 text-left text-sm transition-colors ${
+                      isDelivery ? "bg-[#1e2923] text-[#f7f1e6]" : "bg-white text-[#2b2a25] hover:bg-[#f0e6d6]"
+                    }`}
                   >
-                    Proceed to Checkout
-                  </Button>
+                    <span className="block font-medium">Delivery</span>
+                    <span className={`mt-0.5 block text-xs ${isDelivery ? "text-[#e8cdb0]" : "text-[#7c7163]"}`}>
+                      {formatCents(totals.deliveryFeeCents)} fee
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCartOrderType("pickup")}
+                    aria-pressed={!isDelivery}
+                    className={`px-4 py-3 text-left text-sm transition-colors ${
+                      !isDelivery ? "bg-[#1e2923] text-[#f7f1e6]" : "bg-white text-[#2b2a25] hover:bg-[#f0e6d6]"
+                    }`}
+                  >
+                    <span className="block font-medium">Pickup</span>
+                    <span className={`mt-0.5 block text-xs ${!isDelivery ? "text-[#e8cdb0]" : "text-[#7c7163]"}`}>
+                      No delivery fee
+                    </span>
+                  </button>
                 </div>
               </div>
-            </Card>
+
+              <dl className="mt-5 space-y-3 text-sm">
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-[#5d5549]">Subtotal</dt>
+                  <dd className="font-medium text-[#1e2923]">{formatCents(totals.subtotalCents)}</dd>
+                </div>
+                {totals.discountCents > 0 && (
+                  <div className="flex items-center justify-between gap-4">
+                    <dt className="text-[#5d5549]">Discount</dt>
+                    <dd className="font-medium text-[#2f4635]">-{formatCents(totals.discountCents)}</dd>
+                  </div>
+                )}
+                {totals.serviceChargeCents > 0 && (
+                  <div className="flex items-center justify-between gap-4">
+                    <dt className="text-[#5d5549]">Service charge</dt>
+                    <dd className="font-medium text-[#1e2923]">{formatCents(totals.serviceChargeCents)}</dd>
+                  </div>
+                )}
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-[#5d5549]">Tax ({Math.round(RESTAURANT.taxRate * 100)}%)</dt>
+                  <dd className="font-medium text-[#1e2923]">{formatCents(totals.taxCents)}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-[#5d5549]">Delivery fee</dt>
+                  <dd className="font-medium text-[#1e2923]">{formatCents(totals.deliveryFeeCents)}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-4 border-t border-[#dfd2bf] pt-3">
+                  <dt className="font-semibold text-[#1e2923]">Total</dt>
+                  <dd className="font-serif text-2xl text-[#1e2923]">{formatCents(totals.totalCents)}</dd>
+                </div>
+              </dl>
+
+              <p className="mt-4 text-xs leading-5 text-[#7c7163]">
+                {isDelivery
+                  ? "Delivery includes a $3.99 fee. Prices are in USD."
+                  : "Pickup has no delivery fee. Prices are in USD."}
+              </p>
+
+              <Button
+                onClick={() => navigate("/checkout")}
+                size="lg"
+                className="mt-5 w-full"
+              >
+                Proceed to Checkout
+              </Button>
+              <Link
+                to="/menu"
+                className="mt-3 block text-center text-sm font-medium text-[#1e2923] underline-offset-4 hover:underline"
+              >
+                Continue shopping
+              </Link>
+            </div>
           </aside>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

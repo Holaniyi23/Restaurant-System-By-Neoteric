@@ -4,7 +4,6 @@ import type {
   OrderStatus,
   KitchenItemStatus,
   Table,
-  Cart,
   MenuItem,
   InventoryItem,
   Customer,
@@ -14,18 +13,11 @@ import type {
   PurchaseOrder,
 } from "@/types";
 import { ORDERS, CUSTOMERS, STAFF, TABLES, RESERVATIONS, MENU_ITEMS, INVENTORY, RESTAURANT, SUPPLIERS, PURCHASE_ORDERS } from "@/data/mockData";
+import { getLineKey, normalizeCartItem } from "@/utils/cartLine";
+import type { CartItem } from "@/types";
 
-type CartAction =
-  | { type: "ADD_ITEM"; item: any }
-  | { type: "UPDATE_QUANTITY"; itemId: string; quantity: number }
-  | { type: "REMOVE_ITEM"; itemId: string }
-  | { type: "SET_SPECIAL_INSTRUCTIONS"; itemId: string; instructions: string | null }
-  | { type: "CLEAR_CART" }
-  | { type: "SET_ORDER_TYPE"; orderType: string }
-  | { type: "SET_TABLE"; tableId: string | null };
-
-interface CartState {
-  items: any[];
+export interface CartState {
+  items: CartItem[];
   orderType: string | null;
   tableId: string | null;
   serviceChargeEnabled: boolean;
@@ -58,12 +50,9 @@ function loadCart(): CartState {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.items)) {
-        parsed.items = parsed.items.map((item: any) => ({
-          ...item,
-          subtotal: item.subtotal ?? item.unitPrice ?? item.basePrice ?? 0,
-          unitPrice: item.unitPrice ?? item.basePrice ?? item.subtotal ?? 0,
-          quantity: item.quantity && item.quantity > 0 ? item.quantity : 1,
-        }));
+        parsed.items = parsed.items
+          .map((item: CartItem) => normalizeCartItem(item))
+          .filter((item: CartItem) => item.quantity > 0 && item.name);
       }
       return parsed;
     }
@@ -161,23 +150,42 @@ export function DemoStateProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const addToCart = useCallback((item: any) => {
-    const normalizedItem = {
+    const normalizedItem = normalizeCartItem({
       ...item,
-      subtotal: item.subtotal ?? item.unitPrice ?? item.basePrice ?? 0,
+      id: item.id,
+      menuItemId: item.menuItemId ?? item.id,
       unitPrice: item.unitPrice ?? item.basePrice ?? item.subtotal ?? 0,
+      subtotal: item.unitPrice ?? item.basePrice ?? item.subtotal ?? 0,
       quantity: item.quantity && item.quantity > 0 ? item.quantity : 1,
-    };
+    });
+    const lineKey = getLineKey(normalizedItem);
+
     setCart((prev) => {
-      const existing = prev.items.find((i) => i.id === normalizedItem.id && i.size?.id === normalizedItem.size?.id);
-      let newItems: any[];
-      if (existing) {
-        newItems = prev.items.map((i) =>
-          i.id === normalizedItem.id && i.size?.id === normalizedItem.size?.id ? { ...i, quantity: i.quantity + 1 } : i
-        );
-      } else {
-        newItems = [...prev.items, { ...normalizedItem, quantity: 1 }];
+      const existingIndex = prev.items.findIndex((i) => getLineKey(i) === lineKey);
+      if (existingIndex >= 0) {
+        const existing = prev.items[existingIndex];
+        const quantity = Math.max(1, existing.quantity) + Math.max(1, normalizedItem.quantity);
+        return {
+          ...prev,
+          items: prev.items.map((item, index) =>
+            index === existingIndex
+              ? {
+                  ...item,
+                  name: normalizedItem.name,
+                  unitPrice: normalizedItem.unitPrice,
+                  subtotal: normalizedItem.unitPrice,
+                  lineTotal: normalizedItem.unitPrice * quantity,
+                  quantity,
+                }
+              : item
+          ),
+        };
       }
-      return { ...prev, items: newItems };
+
+      return {
+        ...prev,
+        items: [...prev.items, { ...normalizedItem, id: lineKey }],
+      };
     });
   }, []);
 
@@ -188,7 +196,15 @@ export function DemoStateProvider({ children }: { children: React.ReactNode }) {
       }
       return {
         ...prev,
-        items: prev.items.map((i) => (i.id === itemId ? { ...i, quantity } : i)),
+        items: prev.items.map((i) =>
+          i.id === itemId
+            ? {
+                ...i,
+                quantity,
+                lineTotal: i.unitPrice * quantity,
+              }
+            : i
+        ),
       };
     });
   }, []);

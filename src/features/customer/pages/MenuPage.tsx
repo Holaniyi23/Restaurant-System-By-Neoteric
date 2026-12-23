@@ -1,153 +1,195 @@
-import { cn } from "@/utils/helpers";
-import { useState, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Search, Utensils, ChevronRight } from "lucide-react";
-import { Card } from "@/components/ui/Card";
+import { ArrowRight, Search, ShoppingBag, Utensils } from "lucide-react";
+import { MenuItemImage } from "@/components/customer/MenuItemImage";
 import { Badge } from "@/components/ui/Badge";
 import { Input } from "@/components/ui/Input";
-import { formatCurrency } from "@/utils/helpers";
-import { MENU_CATEGORIES, MENU_ITEMS } from "@/data/mockData";
+import { MENU_CATEGORIES } from "@/data/mockData";
 import { useDemoState } from "@/app/DemoStateContext";
-
-function ShoppingCartIcon({ className }: { className?: string }) {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-      <circle cx="8" cy="21" r="1" />
-      <circle cx="19" cy="21" r="1" />
-      <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h11.34a2 2 0 0 0 2-1.58l2.66-12.42h2" />
-    </svg>
-  );
-}
+import { formatCurrency } from "@/utils/helpers";
 
 export default function MenuPage() {
-  const { addToCart } = useDemoState();
+  const { menuItems } = useDemoState();
   const { category } = useParams();
   const [search, setSearch] = useState("");
-  const [activeCategory, setActiveCategory] = useState<string | null>(category || null);
+  const [activeCategory, setActiveCategory] = useState<string | null>(category ?? null);
+
+  useEffect(() => {
+    setActiveCategory(category ?? null);
+  }, [category]);
 
   const filteredItems = useMemo(() => {
-    return MENU_ITEMS.filter((item) => {
-      const matchesSearch = search === "" ||
-        item.name.toLowerCase().includes(search.toLowerCase()) ||
-        item.description.toLowerCase().includes(search.toLowerCase());
+    const query = search.trim().toLowerCase();
+    return menuItems.filter((item) => {
+      const matchesSearch =
+        query === "" ||
+        item.name.toLowerCase().includes(query) ||
+        item.description.toLowerCase().includes(query) ||
+        item.tags.some((tag) => tag.toLowerCase().includes(query));
       const matchesCategory = activeCategory === null || item.categoryId === activeCategory;
       return matchesSearch && matchesCategory && item.isAvailable;
     });
-  }, [search, activeCategory]);
+  }, [menuItems, search, activeCategory]);
 
-  const categoryItems = MENU_CATEGORIES.filter((c) => c.isActive);
+  const categories = MENU_CATEGORIES.filter((categoryItem) => categoryItem.isActive);
+  const activeCategoryName = activeCategory
+    ? categories.find((categoryItem) => categoryItem.id === activeCategory)?.name
+    : "All Menu Items";
+
+  const clearFilters = () => {
+    setSearch("");
+    setActiveCategory(null);
+  };
 
   return (
-    <div className="min-h-screen bg-gray-50 text-shadow">
-      <div className="bg-white border-b border-gray-200 sticky top-0 z-20">
-        <div className="max-w-7xl mx-auto px-6 py-4">
-          <div className="flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Utensils className="h-5 w-5 text-brand-blue" />
-              <h1 className="text-2xl font-bold text-navy-900">Menu</h1>
+    <div className="bg-[#f8f2e8]">
+      <section className="border-b border-[#dfd2bf] bg-[#fbf7ee]">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+          <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8a5a36]">The Menu</p>
+              <h1 className="mt-4 max-w-2xl font-serif text-4xl leading-tight tracking-tight text-[#1e2923] sm:text-5xl lg:text-6xl">
+                Seasonal plates, served with care.
+              </h1>
+              <p className="mt-5 max-w-xl text-base leading-7 text-[#554d41]">
+                Explore the full menu by category or search for something specific. Every dish is built
+                around seasonal ingredients and the wood fire in our kitchen.
+              </p>
             </div>
-            <div className="flex-1 max-w-md">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-                <Input
-                  placeholder="Search menu items..."
-                  className="pl-10"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                />
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <Link to="/cart" className="relative px-6 py-3 bg-navy-900 text-white rounded-xl font-medium hover:bg-navy-800 transition-colors flex items-center gap-2">
-                <ShoppingCartIcon className="h-5 w-5" /> Order Online
+
+            <div className="relative max-w-md lg:justify-self-end">
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a7a66]" />
+              <Input
+                aria-label="Search the menu"
+                placeholder="Search dishes, ingredients, or tags..."
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                className="h-12 border-[#cdbb9f] bg-white pl-11 text-[#22201b] shadow-sm"
+              />
+              <Link
+                to="/cart"
+                className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-[#1e2923] underline-offset-4 hover:underline lg:absolute lg:bottom-0 lg:mt-0 lg:ml-auto lg:w-max"
+              >
+                <ShoppingBag className="h-4 w-4" />
+                View cart
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div className="max-w-7xl mx-auto px-6 py-12">
-        <div className="flex flex-col lg:flex-row gap-6 mb-12">
-          <aside className="lg:w-64 flex-shrink-0">
-            <h3 className="text-sm font-semibold text-navy-900 uppercase tracking-wider mb-6">Categories</h3>
-            <div className="space-y-2">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+        <div className="grid gap-8 lg:grid-cols-[220px_1fr] lg:gap-12">
+          <aside className="lg:sticky lg:top-24 lg:self-start">
+            <h2 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8a7a66]">
+              <Utensils className="h-4 w-4" /> Categories
+            </h2>
+            <div className="mt-4 flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
               <button
+                type="button"
                 onClick={() => setActiveCategory(null)}
-                className={cn(
-                  "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors",
-                  activeCategory === null ? "bg-navy-900 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                )}
+                className={`whitespace-nowrap px-4 py-2.5 text-sm transition-colors ${
+                  activeCategory === null
+                    ? "bg-[#1e2923] text-[#f7f1e6]"
+                    : "border border-[#cdbb9f] bg-[#fbf7ee] text-[#2b2a25] hover:border-[#1e2923]"
+                }`}
               >
                 All Items
               </button>
-              {categoryItems.map((cat) => (
+              {categories.map((categoryItem) => (
                 <button
-                  key={cat.id}
-                  onClick={() => setActiveCategory(cat.id)}
-                  className={cn(
-                    "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors",
-                    activeCategory === cat.id ? "bg-navy-900 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                  )}
+                  key={categoryItem.id}
+                  type="button"
+                  onClick={() => setActiveCategory(categoryItem.id)}
+                  className={`whitespace-nowrap px-4 py-2.5 text-sm transition-colors ${
+                    activeCategory === categoryItem.id
+                      ? "bg-[#1e2923] text-[#f7f1e6]"
+                      : "border border-[#cdbb9f] bg-[#fbf7ee] text-[#2b2a25] hover:border-[#1e2923]"
+                  }`}
                 >
-                  {cat.name}
+                  {categoryItem.name}
                 </button>
               ))}
             </div>
+            <p className="mt-6 hidden text-xs leading-5 text-[#7c7163] lg:block">
+              Prices are before tax, delivery, and any selected modifiers.
+            </p>
           </aside>
 
-          <main className="flex-1">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-navy-900">
-                {activeCategory ? categoryItems.find((c) => c.id === activeCategory)?.name : "All Menu Items"}
-              </h2>
-              <span className="text-sm text-gray-500">{filteredItems.length} items</span>
+          <main>
+            <div className="flex flex-col gap-2 border-b border-[#dfd2bf] pb-5 sm:flex-row sm:items-end sm:justify-between">
+              <h2 className="font-serif text-3xl text-[#1e2923]">{activeCategoryName}</h2>
+              <p className="text-sm text-[#7c7163]">
+                {filteredItems.length} {filteredItems.length === 1 ? "item" : "items"}
+                {activeCategory && search.trim() ? " matching your search" : ""}
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredItems.length === 0 ? (
-                <div className="col-span-3 text-center py-20">
-                  <div className="text-gray-400 mb-4">🔍</div>
-                  <h3 className="text-lg font-medium text-navy-900 mb-2">No items found</h3>
-                  <p className="text-gray-600">Try adjusting your search or filters.</p>
-                </div>
-              ) : (
-                filteredItems.map((item) => (
-                  <Card key={item.id} className="hover:shadow-xl transition-shadow cursor-pointer group">
-                    <div className="relative h-48 overflow-hidden rounded-lg bg-gray-100 mb-4">
-                      <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80')] bg-cover bg-center scale-105 group-hover:scale-100 transition-transform duration-500" />
-                      {!item.isAvailable && (
-                        <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-                          <Badge variant="destructive">Unavailable</Badge>
-                        </div>
-                      )}
-                      {item.isSoldOut && (
-                        <div className="absolute top-2 left-2 bg-red-900/90 text-white text-xs font-bold px-2 py-1 rounded">
-                          SOLD OUT
-                        </div>
-                      )}
-                    </div>
+            {filteredItems.length === 0 ? (
+              <div className="py-20 text-center">
+                <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#ece2d2] text-[#8a5a36]">
+                  <Utensils className="h-6 w-6" />
+                </span>
+                <h3 className="mt-5 font-serif text-2xl text-[#1e2923]">Nothing on the menu matches that yet.</h3>
+                <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#5d5549]">
+                  Try a different search or clear the category filter to see everything.
+                </p>
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#cdbb9f] px-6 py-3 text-sm font-semibold text-[#1e2923] transition-colors hover:bg-[#1e2923] hover:text-[#f7f1e6]"
+                >
+                  Clear filters
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-x-8 gap-y-10 pt-8 sm:grid-cols-2 xl:grid-cols-3">
+                {filteredItems.map((item) => (
+                  <article key={item.id} className="group">
                     <Link to={`/product/${item.id}`} className="block">
-                      <div className="flex justify-between items-start mb-2">
-                        <h3 className="text-lg font-bold text-navy-900">{item.name}</h3>
-                        <Badge variant="success">{formatCurrency(item.basePrice)}</Badge>
+                      <div className="relative overflow-hidden bg-[#e7dccb]">
+                        <MenuItemImage
+                          itemId={item.id}
+                          alt={item.name}
+                          className="aspect-[4/3]"
+                          imgClassName="transition-transform duration-700 group-hover:scale-[1.04]"
+                        />
+                        {item.isSoldOut && (
+                          <div className="absolute left-3 top-3 bg-[#6b1f1f] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
+                            Sold out
+                          </div>
+                        )}
                       </div>
-                      <p className="text-sm text-gray-600 line-clamp-2 mb-3">{item.description}</p>
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1 text-xs text-gray-500">
-                          <span className="flex items-center gap-0.5">
-                            <span className="w-1 h-1 rounded-full bg-green-500" /> Available
-                          </span>
+                      <div className="flex items-start justify-between gap-4 pt-4">
+                        <div>
+                          <h3 className="font-serif text-2xl leading-tight text-[#1e2923] transition-colors group-hover:text-[#8a5a36]">
+                            {item.name}
+                          </h3>
+                          <p className="mt-2 line-clamp-2 text-sm leading-6 text-[#5d5549]">{item.description}</p>
                         </div>
-                        <ChevronRight className="h-4 w-4 text-gray-400 group-hover:text-brand-blue transition-colors" />
+                        <p className="shrink-0 font-serif text-lg text-[#1e2923]">{formatCurrency(item.basePrice)}</p>
+                      </div>
+                      <div className="mt-3 flex items-center justify-between gap-3">
+                        <div className="flex flex-wrap gap-2">
+                          {item.tags.slice(0, 2).map((tag) => (
+                            <span key={tag} className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#8a7a66]">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                        <Badge variant="outline" className="text-[10px]">
+                          View dish
+                        </Badge>
                       </div>
                     </Link>
-                  </Card>
-                ))
-              )}
-            </div>
+                  </article>
+                ))}
+              </div>
+            )}
           </main>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

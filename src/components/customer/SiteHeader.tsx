@@ -1,0 +1,142 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Menu, Phone, ShoppingBag, X } from "lucide-react";
+import { useDemoState } from "@/app/DemoStateContext";
+import { RESTAURANT } from "@/data/mockData";
+
+const NAV_ITEMS = [
+  { label: "Home", to: "/" },
+  { label: "Our Story", to: "/#story" },
+  { label: "Menu", to: "/menu" },
+  { label: "Reservations", to: "/reservations" },
+  { label: "Gallery", to: "/#gallery" },
+  { label: "Contact", to: "/#contact" },
+];
+
+export function SiteHeader() {
+  const { cart } = useDemoState();
+  const [open, setOpen] = useState(false);
+  const itemCount = cart.items.reduce((sum, item) => sum + Math.max(1, Math.floor(item.quantity ?? 1)), 0);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-[#e3d7c5]/90 bg-[#f8f2e8]/95 backdrop-blur-md">
+      <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <Link to="/" className="group flex min-w-0 items-center gap-3" aria-label="Harbor and Hearth, home">
+          <span className="grid h-10 w-10 shrink-0 place-items-center bg-[#1e2923] font-serif text-lg text-[#f4ecdd] transition-colors group-hover:bg-[#314035]">
+            H
+          </span>
+          <span className="min-w-0 leading-none">
+            <span className="block font-serif text-xl tracking-tight text-[#1e2923]">Harbor &amp; Hearth</span>
+            <span className="mt-1 block text-[9px] font-medium uppercase tracking-[0.24em] text-[#74695b]">
+              Boston · Seaport
+            </span>
+          </span>
+        </Link>
+
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary navigation">
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.label}
+              to={item.to}
+              className="relative py-2 text-sm font-medium text-[#3b342b] transition-colors after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-[#a4552f] after:transition-all after:duration-300 hover:text-[#1e2923] hover:after:w-full"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2 sm:gap-3">
+          <a
+            href={`tel:${RESTAURANT.phone.replace(/[^\d+]/g, "")}`}
+            className="hidden items-center gap-2 text-sm text-[#3b342b] transition-colors hover:text-[#1e2923] xl:flex"
+          >
+            <Phone className="h-4 w-4 text-[#8a5a36]" />
+            {RESTAURANT.phone}
+          </a>
+
+          <Link
+            to="/menu"
+            className="hidden items-center gap-2 rounded-full bg-[#1e2923] px-5 py-2.5 text-sm font-medium text-[#f7f1e6] transition-colors hover:bg-[#314035] md:inline-flex"
+          >
+            Order Online
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+
+          <Link
+            to="/cart"
+            className="relative grid h-10 w-10 place-items-center rounded-full border border-[#d8c9b4] text-[#2b2a25] transition-colors hover:border-[#1e2923] hover:bg-white"
+            aria-label={`Cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`}
+          >
+            <ShoppingBag className="h-[18px] w-[18px]" />
+            {itemCount > 0 && (
+              <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-[#a4552f] px-1 text-[10px] font-semibold text-white">
+                {itemCount}
+              </span>
+            )}
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            className="grid h-10 w-10 place-items-center rounded-full border border-[#d8c9b4] text-[#2b2a25] transition-colors hover:bg-white lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div id="mobile-navigation" className="border-t border-[#e3d7c5] bg-[#fbf7ee] lg:hidden">
+          <nav className="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6" aria-label="Mobile navigation">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.label}
+                to={item.to}
+                onClick={() => setOpen(false)}
+                className="flex items-center justify-between rounded-md px-3 py-3 text-base font-medium text-[#2b2a25] transition-colors hover:bg-[#f0e7d8]"
+              >
+                {item.label}
+                <ArrowRight className="h-4 w-4 text-[#8a5a36]" />
+              </Link>
+            ))}
+            <div className="grid gap-2 pt-3 sm:grid-cols-2">
+              <Link
+                to="/menu"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1e2923] px-5 py-3 text-sm font-medium text-[#f7f1e6]"
+              >
+                Order Online
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/cart"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#cdbb9f] px-5 py-3 text-sm font-medium text-[#2b2a25]"
+              >
+                <ShoppingBag className="h-4 w-4" />
+                View{cart.items.length > 0 ? ` cart (${itemCount})` : " cart"}
+              </Link>
+            </div>
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#e3d7c5] pt-4 text-xs text-[#6b6154]">
+              <a href={`tel:${RESTAURANT.phone.replace(/[^\d+]/g, "")}`} className="inline-flex items-center gap-1.5">
+                <Phone className="h-3.5 w-3.5" />
+                {RESTAURANT.phone}
+              </a>
+              <span>{RESTAURANT.address.city}, {RESTAURANT.address.state}</span>
+            </div>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}

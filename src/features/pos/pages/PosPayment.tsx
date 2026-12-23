@@ -125,7 +125,7 @@ export default function PosPayment() {
           name: item.name,
           quantity: item.quantity,
           unitPrice: item.subtotal,
-          size: item.size || null,
+          size: item.size?.name ?? null,
           modifiers: item.modifiers || [],
           specialInstructions: item.specialInstructions,
           subtotal: item.subtotal * item.quantity,
