@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, Clock, Star } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
-import { CUSTOMERS } from "@/data/mockData";
+import { ORDERS } from "@/data/mockData";
 import { useDemoState } from "@/app/DemoStateContext";
 import { formatCurrency, formatDateTime } from "@/utils/helpers";
 

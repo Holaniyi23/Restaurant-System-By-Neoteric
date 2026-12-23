@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useMemo, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowRight, Search, ShoppingBag, Utensils } from "lucide-react";
 import { MenuItemImage } from "@/components/customer/MenuItemImage";
 import { Badge } from "@/components/ui/Badge";
@@ -11,12 +11,10 @@ import { formatCurrency } from "@/utils/helpers";
 export default function MenuPage() {
   const { menuItems } = useDemoState();
   const { category } = useParams();
+  const navigate = useNavigate();
   const [search, setSearch] = useState("");
-  const [activeCategory, setActiveCategory] = useState<string | null>(category ?? null);
 
-  useEffect(() => {
-    setActiveCategory(category ?? null);
-  }, [category]);
+  const activeCategory = category ?? null;
 
   const filteredItems = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -38,7 +36,7 @@ export default function MenuPage() {
 
   const clearFilters = () => {
     setSearch("");
-    setActiveCategory(null);
+    navigate("/menu", { replace: true });
   };
 
   return (
@@ -88,7 +86,7 @@ export default function MenuPage() {
             <div className="mt-4 flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
               <button
                 type="button"
-                onClick={() => setActiveCategory(null)}
+                onClick={() => navigate("/menu", { replace: true })}
                 className={`whitespace-nowrap px-4 py-2.5 text-sm transition-colors ${
                   activeCategory === null
                     ? "bg-[#1e2923] text-[#f7f1e6]"
@@ -101,7 +99,7 @@ export default function MenuPage() {
                 <button
                   key={categoryItem.id}
                   type="button"
-                  onClick={() => setActiveCategory(categoryItem.id)}
+                  onClick={() => navigate(`/menu/${categoryItem.id}`, { replace: true })}
                   className={`whitespace-nowrap px-4 py-2.5 text-sm transition-colors ${
                     activeCategory === categoryItem.id
                       ? "bg-[#1e2923] text-[#f7f1e6]"
