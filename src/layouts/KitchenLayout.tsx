@@ -1,0 +1,32 @@
+import { Outlet } from "react-router-dom";
+import { Utensils, LogOut } from "lucide-react";
+
+export function KitchenLayout() {
+  return (
+    <div className="flex h-screen bg-gray-900 text-white overflow-hidden">
+      <header className="h-16 border-b border-gray-700 bg-gray-800 flex items-center justify-between px-8 z-20">
+        <div className="flex items-center gap-3">
+          <div className="h-8 w-8 rounded-full bg-brand-blue flex items-center justify-center text-white font-bold text-sm">
+            K
+          </div>
+          <div>
+            <div className="text-lg font-bold tracking-tight">Kitchen Display</div>
+            <div className="text-sm text-gray-400">Harbor &amp; Hearth — Kitchen Station</div>
+          </div>
+        </div>
+        <div className="flex items-center gap-4 text-sm text-gray-300">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" /> <span>Online</span>
+          </div>
+          <button className="text-gray-400 hover:text-white flex items-center gap-2">
+            <LogOut className="h-4 w-4" /> Exit
+          </button>
+        </div>
+      </header>
+
+      <main className="flex-1 overflow-y-auto p-6 bg-gray-900">
+        <Outlet />
+      </main>
+    </div>
+  );
+}
