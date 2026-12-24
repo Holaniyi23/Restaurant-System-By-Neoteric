@@ -19,8 +19,8 @@ export default function AIAssistant() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">AI Assistant</h1>
-          <p className="text-gray-600">Configure your restaurant's AI-powered assistant (Premium feature)</p>
+          <h1 className="text-2xl font-bold text-deep-green">AI Assistant</h1>
+          <p className="text-[#4a4438]">Configure your restaurant's AI-powered assistant. Included with the Harbor &amp; Hearth system.</p>
         </div>
         <Badge variant={config.enabled ? "success" : "default"} size="sm">
           {config.enabled ? "Enabled" : "Coming Soon"}
@@ -33,16 +33,16 @@ export default function AIAssistant() {
             <div className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h2 className="text-lg font-bold text-navy-900">Assistant Configuration</h2>
-                  <p className="text-sm text-gray-500">Customize how your AI assistant interacts with customers</p>
+                  <h2 className="text-lg font-bold text-deep-green">Assistant Configuration</h2>
+                  <p className="text-sm text-[#4a4438]">Customize how your AI assistant interacts with customers</p>
                 </div>
                 <button
                   onClick={() => setEnabled(!enabled)}
                   className={cn(
                     "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 transition-colors focus:outline-none focus:ring-2",
                     enabled
-                      ? "bg-brand-blue border-brand-blue focus:ring-brand-blue"
-                      : "bg-gray-200 border-gray-300 focus:ring-brand-blue"
+                      ? "bg-deep-green border-deep-green focus:ring-deep-green"
+                      : "bg-deep-green/10 border-deep-green/20 focus:ring-deep-green"
                   )}
                   aria-checked={enabled}
                 >
@@ -84,13 +84,13 @@ export default function AIAssistant() {
                     disabled={!enabled}
                   />
                 </div>
-                <div className="pt-4 border-t border-gray-100">
+                <div className="pt-4 border-t border-deep-green/20">
                   <Label className="flex items-center gap-2">
                     <input
                       type="checkbox"
                       checked={config.escalationEnabled}
                       disabled={!enabled}
-                      className="rounded text-brand-blue focus:ring-brand-blue"
+                      className="rounded text-deep-green focus:ring-deep-green"
                     />
                     Enable human escalation for complex conversations
                   </Label>
@@ -111,39 +111,37 @@ export default function AIAssistant() {
 
         <div className="lg:col-span-1">
           <Card className="p-6">
-            <h3 className="text-lg font-bold text-navy-900 mb-4">Assistant Status</h3>
+            <h3 className="text-lg font-bold text-deep-green mb-4">Assistant Status</h3>
             <div className="space-y-4 mb-6">
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Status</span>
+                <span className="text-sm text-[#4a4438]">Status</span>
                 <Badge variant={enabled ? "success" : "default"}>{enabled ? "Active" : "Inactive"}</Badge>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">FAQs Configured</span>
-                <span className="text-sm font-medium text-navy-900">{config.faqCount}</span>
+                <span className="text-sm text-[#4a4438]">FAQs Configured</span>
+                <span className="text-sm font-medium text-deep-green">{config.faqCount}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Conversations</span>
-                <span className="text-sm font-medium text-navy-900">{config.conversationCount}</span>
+                <span className="text-sm text-[#4a4438]">Conversations</span>
+                <span className="text-sm font-medium text-deep-green">{config.conversationCount}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Unanswered Questions</span>
-                <span className="text-sm font-medium text-navy-900">{config.unansweredCount}</span>
+                <span className="text-sm text-[#4a4438]">Unanswered Questions</span>
+                <span className="text-sm font-medium text-deep-green">{config.unansweredCount}</span>
               </div>
             </div>
 
-            <div className="bg-navy-900/50 rounded-lg p-4 border border-navy-700">
-              <h4 className="text-sm font-bold text-white mb-3">Premium Feature</h4>
-              <p className="text-sm text-gray-300 mb-3">
-                The AI Assistant is a premium add-on available on Growth and Pro plans. Enable it to provide 24/7 customer support, answer menu questions, and assist with orders.
+            <div className="bg-deep-green/10 rounded-lg p-4 border border-deep-green/20">
+              <h4 className="text-sm font-bold text-deep-green mb-3">Included Feature</h4>
+              <p className="text-sm text-[#4a4438] mb-3">
+                The AI Assistant is included with your Harbor &amp; Hearth restaurant system. No subscription
+                or upgrade is required to use it.
               </p>
-              <Button className="w-full" onClick={() => {}}>
-                Upgrade Plan
-              </Button>
             </div>
           </Card>
 
           <Card className="p-6 mt-6">
-            <h3 className="text-lg font-bold text-navy-900 mb-4">Capabilities</h3>
+            <h3 className="text-lg font-bold text-deep-green mb-4">Capabilities</h3>
             <div className="space-y-3">
               {[
                 "Answer menu questions",
@@ -156,8 +154,8 @@ export default function AIAssistant() {
                 "Answer FAQs",
                 "Escalate to staff"
               ].map((cap) => (
-                <div key={cap} className="flex items-center gap-2 text-sm text-gray-600">
-                  <Sparkles className="h-4 w-4 text-brand-blue" />
+                <div key={cap} className="flex items-center gap-2 text-sm text-[#4a4438]">
+                  <Sparkles className="h-4 w-4 text-lime" />
                   {cap}
                 </div>
               ))}

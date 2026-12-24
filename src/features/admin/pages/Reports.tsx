@@ -42,7 +42,7 @@ export default function Reports() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Reports & Analytics</h1>
+          <h1 className="text-2xl font-bold text-deep-green">Reports & Analytics</h1>
           <p className="text-gray-600">View business reports and export data</p>
         </div>
         <div className="flex gap-2">
@@ -53,7 +53,7 @@ export default function Reports() {
             <option value="this_year">This Year</option>
             <option value="custom">Custom Range</option>
           </select>
-          <Button onClick={() => {}} className="bg-navy-900 text-white flex items-center gap-2">
+          <Button onClick={() => {}} className="bg-deep-green text-white flex items-center gap-2">
             <BarChart3 className="h-4 w-4" /> Export Report
           </Button>
         </div>
@@ -73,34 +73,34 @@ export default function Reports() {
               </div>
               <Badge variant="outline" size="sm">Prototype</Badge>
             </div>
-            <h3 className="text-lg font-bold text-navy-900 mb-1">{report.name}</h3>
+            <h3 className="text-lg font-bold text-deep-green mb-1">{report.name}</h3>
             <p className="text-sm text-gray-600">{report.description}</p>
             <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
               <span className="text-xs font-medium text-gray-500 uppercase">View Report</span>
-              <span className="text-xs font-medium text-brand-blue">→</span>
+              <span className="text-xs font-medium text-deep-green">→</span>
             </div>
           </Card>
         ))}
       </div>
 
       <div className="mt-8 p-6 bg-gray-50 rounded-xl border border-gray-200">
-        <h3 className="text-lg font-bold text-navy-900 mb-4">Quick Stats (Today)</h3>
+        <h3 className="text-lg font-bold text-deep-green mb-4">Quick Stats (Today)</h3>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
             <div className="text-xs font-medium text-gray-500 uppercase mb-1">Sales</div>
-            <div className="text-xl font-bold text-navy-900">{formatCurrency(DASHBOARD_STATS.todaySales)}</div>
+            <div className="text-xl font-bold text-deep-green">{formatCurrency(DASHBOARD_STATS.todaySales)}</div>
           </div>
           <div>
             <div className="text-xs font-medium text-gray-500 uppercase mb-1">Orders</div>
-            <div className="text-xl font-bold text-navy-900">{DASHBOARD_STATS.totalOrders}</div>
+            <div className="text-xl font-bold text-deep-green">{DASHBOARD_STATS.totalOrders}</div>
           </div>
           <div>
             <div className="text-xs font-medium text-gray-500 uppercase mb-1">Avg Order</div>
-            <div className="text-xl font-bold text-navy-900">{formatCurrency(DASHBOARD_STATS.averageOrderValue)}</div>
+            <div className="text-xl font-bold text-deep-green">{formatCurrency(DASHBOARD_STATS.averageOrderValue)}</div>
           </div>
           <div>
             <div className="text-xs font-medium text-gray-500 uppercase mb-1">Completed</div>
-            <div className="text-xl font-bold text-navy-900">{DASHBOARD_STATS.completedOrders}</div>
+            <div className="text-xl font-bold text-deep-green">{DASHBOARD_STATS.completedOrders}</div>
           </div>
         </div>
         <div className="mt-6">

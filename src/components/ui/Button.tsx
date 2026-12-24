@@ -9,12 +9,12 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 export function Button({ className, variant = "default", size = "default", isLoading, children, ...props }: ButtonProps) {
   const variants = {
-    default: "bg-navy-900 text-white hover:bg-navy-800",
+    default: "bg-deep-green text-warm-cream hover:bg-lime hover:text-deep-green",
     destructive: "bg-error text-white hover:bg-red-700",
-    outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
-    secondary: "bg-secondary text-white hover:bg-secondary/90",
-    ghost: "hover:bg-accent hover:text-accent-foreground",
-    link: "text-primary underline-offset-4 hover:underline",
+    outline: "border border-input bg-background hover:bg-lime hover:text-deep-green",
+    secondary: "bg-deep-green text-warm-cream hover:bg-lime hover:text-deep-green",
+    ghost: "hover:bg-lime hover:text-deep-green",
+    link: "text-deep-green underline-offset-4 hover:underline",
   };
 
   const sizes = {

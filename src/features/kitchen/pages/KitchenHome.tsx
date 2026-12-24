@@ -48,7 +48,7 @@ export default function KitchenHome() {
               onClick={() => setStation(s.id)}
               className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
                 station === s.id
-                  ? "bg-brand-blue text-white"
+                  ? "bg-lime text-white"
                   : "bg-gray-700 text-gray-300 hover:bg-gray-600"
               }`}
             >
@@ -153,7 +153,7 @@ function OrderCard({
                 className={`px-2 py-1 text-xs rounded-lg font-medium transition-colors ${
                   item.kitchenStatus === "preparing" || item.kitchenStatus === "ready" || item.kitchenStatus === "completed"
                     ? "bg-gray-700 text-gray-300"
-                    : "bg-brand-blue text-white hover:bg-blue-700"
+                    : "bg-lime text-white hover:bg-blue-700"
                 }`}
               >
                 {item.kitchenStatus === "preparing" ? "Preparing" : item.kitchenStatus === "ready" ? "Ready" : item.kitchenStatus === "completed" ? "Done" : "Start"}

@@ -28,17 +28,19 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#e3d7c5]/90 bg-[#f8f2e8]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-deep-green/20 bg-deep-green/95 backdrop-blur-md">
       <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link to="/" className="group flex min-w-0 items-center gap-3" aria-label="Harbor and Hearth, home">
-          <img
-            src="/assets/brand/Harbor%20%26%20Hearth%20Brand%20Identity%20logo.png"
-            alt="Harbor & Hearth"
-            className="h-10 w-auto shrink-0 object-contain"
-          />
+          <div className="flex shrink-0 items-center justify-center rounded-full bg-white p-1">
+            <img
+              src="/assets/brand/Harbor%20%26%20Hearth%20Brand%20Identity%20logo.png"
+              alt="Harbor & Hearth"
+              className="h-10 w-auto shrink-0 object-contain"
+            />
+          </div>
           <span className="min-w-0 leading-none">
-            <span className="block font-serif text-xl tracking-tight text-[#1e2923]">Harbor &amp; Hearth</span>
-            <span className="mt-1 block text-[9px] font-medium uppercase tracking-[0.24em] text-[#74695b]">
+            <span className="block font-serif text-xl tracking-tight text-warm-cream">Harbor &amp; Hearth</span>
+            <span className="mt-1 block text-[9px] font-medium uppercase tracking-[0.24em] text-[#d8cdba]">
               Boston · Seaport
             </span>
           </span>
@@ -49,7 +51,7 @@ export function SiteHeader() {
             <Link
               key={item.label}
               to={item.to}
-              className="relative py-2 text-sm font-medium text-[#3b342b] transition-colors after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-[#a4552f] after:transition-all after:duration-300 hover:text-[#1e2923] hover:after:w-full"
+              className="relative py-2 text-sm font-medium text-[#d8cdba] transition-colors after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-lime after:transition-all after:duration-300 hover:text-warm-cream hover:after:w-full"
             >
               {item.label}
             </Link>
@@ -59,15 +61,15 @@ export function SiteHeader() {
         <div className="flex items-center gap-2 sm:gap-3">
           <a
             href={`tel:${RESTAURANT.phone.replace(/[^\d+]/g, "")}`}
-            className="hidden items-center gap-2 text-sm text-[#3b342b] transition-colors hover:text-[#1e2923] xl:flex"
+            className="hidden items-center gap-2 text-sm text-[#d8cdba] transition-colors hover:text-warm-cream xl:flex"
           >
-            <Phone className="h-4 w-4 text-[#8a5a36]" />
+            <Phone className="h-4 w-4 text-lime" />
             {RESTAURANT.phone}
           </a>
 
           <Link
             to="/menu"
-            className="hidden items-center gap-2 rounded-full bg-[#1e2923] px-5 py-2.5 text-sm font-medium text-[#f7f1e6] transition-colors hover:bg-[#314035] md:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-medium text-deep-green transition-colors hover:bg-lime/90 md:inline-flex"
           >
             Order Online
             <ArrowRight className="h-4 w-4" />
@@ -75,12 +77,12 @@ export function SiteHeader() {
 
           <Link
             to="/cart"
-            className="relative grid h-10 w-10 place-items-center rounded-full border border-[#d8c9b4] text-[#2b2a25] transition-colors hover:border-[#1e2923] hover:bg-white"
+            className="relative grid h-10 w-10 place-items-center rounded-full border border-warm-cream/30 text-warm-cream transition-colors hover:border-lime hover:bg-lime/20"
             aria-label={`Cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`}
           >
             <ShoppingBag className="h-[18px] w-[18px]" />
             {itemCount > 0 && (
-              <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-[#a4552f] px-1 text-[10px] font-semibold text-white">
+              <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-lime px-1 text-[10px] font-semibold text-deep-green">
                 {itemCount}
               </span>
             )}
@@ -89,7 +91,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
-            className="grid h-10 w-10 place-items-center rounded-full border border-[#d8c9b4] text-[#2b2a25] transition-colors hover:bg-white lg:hidden"
+            className="grid h-10 w-10 place-items-center rounded-full border border-warm-cream/30 text-warm-cream transition-colors hover:bg-lime/20 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-navigation"
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}
@@ -100,41 +102,41 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div id="mobile-navigation" className="border-t border-[#e3d7c5] bg-[#fbf7ee] lg:hidden">
+        <div id="mobile-navigation" className="border-t border-deep-green/30 bg-deep-green lg:hidden">
           <nav className="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6" aria-label="Mobile navigation">
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.label}
                 to={item.to}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between rounded-md px-3 py-3 text-base font-medium text-[#2b2a25] transition-colors hover:bg-[#f0e7d8]"
+                className="flex items-center justify-between rounded-md px-3 py-3 text-base font-medium text-warm-cream transition-colors hover:bg-lime/20"
               >
                 {item.label}
-                <ArrowRight className="h-4 w-4 text-[#8a5a36]" />
+                <ArrowRight className="h-4 w-4 text-lime" />
               </Link>
             ))}
             <div className="grid gap-2 pt-3 sm:grid-cols-2">
               <Link
                 to="/menu"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1e2923] px-5 py-3 text-sm font-medium text-[#f7f1e6]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-lime px-5 py-3 text-sm font-semibold text-deep-green"
               >
                 Order Online
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/cart"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#cdbb9f] px-5 py-3 text-sm font-medium text-[#2b2a25]"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-warm-cream/30 px-5 py-3 text-sm font-medium text-warm-cream"
               >
                 <ShoppingBag className="h-4 w-4" />
                 View{cart.items.length > 0 ? ` cart (${itemCount})` : " cart"}
               </Link>
             </div>
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#e3d7c5] pt-4 text-xs text-[#6b6154]">
-              <a href={`tel:${RESTAURANT.phone.replace(/[^\d+]/g, "")}`} className="inline-flex items-center gap-1.5">
-                <Phone className="h-3.5 w-3.5" />
-                {RESTAURANT.phone}
-              </a>
-              <span>{RESTAURANT.address.city}, {RESTAURANT.address.state}</span>
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-deep-green/30 pt-4 text-xs text-[#a99e8c]">
+              <span className="inline-flex items-center gap-1.5">
+                <Phone className="h-3.5 w-3.5 text-lime" />
+                <span className="text-warm-cream">+1 (617) 555-0142</span>
+              </span>
+              <span className="text-warm-cream">Boston, MA</span>
             </div>
           </nav>
         </div>

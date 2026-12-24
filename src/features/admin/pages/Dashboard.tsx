@@ -18,12 +18,12 @@ export default function Dashboard() {
     <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Dashboard</h1>
+          <h1 className="text-2xl font-bold text-deep-green">Dashboard</h1>
           <p className="text-gray-600">Overview of restaurant operations for today</p>
         </div>
         <div className="flex items-center gap-2">
           <span className="text-sm font-medium text-gray-500">Today</span>
-          <div className="h-8 w-8 rounded-full bg-navy-900 flex items-center justify-center text-white text-xs">
+          <div className="h-8 w-8 rounded-full bg-deep-green flex items-center justify-center text-white text-xs">
             21
           </div>
         </div>
@@ -106,12 +106,12 @@ export default function Dashboard() {
                   <div className="flex items-center gap-3">
                     <span className="text-sm font-medium text-gray-500">{idx + 1}</span>
                     <div>
-                      <div className="text-sm font-medium text-navy-900">{item.name}</div>
+                      <div className="text-sm font-medium text-deep-green">{item.name}</div>
                       <div className="text-xs text-gray-500">{item.sales} orders</div>
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-sm font-medium text-navy-900">{formatCurrency(item.revenue)}</div>
+                    <div className="text-sm font-medium text-deep-green">{formatCurrency(item.revenue)}</div>
                     <div className="text-xs text-gray-400">${(item.revenue / DASHBOARD_STATS.todaySales * 100).toFixed(1)}% of sales</div>
                   </div>
                 </div>
@@ -139,7 +139,7 @@ export default function Dashboard() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle>Recent Orders</CardTitle>
-              <a href="#" className="text-sm text-brand-blue hover:underline">View All</a>
+              <a href="#" className="text-sm text-deep-green hover:underline">View All</a>
             </div>
           </CardHeader>
           <CardContent className="p-4">
@@ -151,13 +151,13 @@ export default function Dashboard() {
                       #{order.orderNumber.slice(-3)}
                     </span>
                     <div>
-                      <div className="text-sm font-medium text-navy-900">{order.customerName}</div>
+                      <div className="text-sm font-medium text-deep-green">{order.customerName}</div>
                       <div className="text-xs text-gray-500 capitalize">{order.type.replace("_", " ")}</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge variant={getStatusVariant(order.status)}>{order.status}</Badge>
-                    <span className="text-sm font-medium text-navy-900">{formatCurrency(order.total)}</span>
+                    <span className="text-sm font-medium text-deep-green">{formatCurrency(order.total)}</span>
                   </div>
                 </div>
               ))}
@@ -176,7 +176,7 @@ export default function Dashboard() {
                 {lowStockItems.map((item) => (
                   <div key={item.id} className="flex items-center justify-between p-2 rounded-lg bg-red-50">
                     <div>
-                      <div className="text-sm font-medium text-navy-900">{item.name}</div>
+                      <div className="text-sm font-medium text-deep-green">{item.name}</div>
                       <div className="text-xs text-gray-500">{item.currentStock} {item.unit} left</div>
                     </div>
                     <span className="text-xs font-bold text-red-600 bg-red-100 px-2 py-1 rounded">
@@ -211,7 +211,7 @@ function StatCard({ title, value, icon: Icon, color, bg, change }: {
       <div className="flex items-center justify-between">
         <div>
           <div className="text-xs font-medium text-gray-500 uppercase mb-1">{title}</div>
-          <div className="text-2xl font-bold text-navy-900">{value}</div>
+          <div className="text-2xl font-bold text-deep-green">{value}</div>
         </div>
         <div className={cn("p-2 rounded-lg", bg)}>
           <Icon className={cn("h-5 w-5", color)} />
@@ -251,9 +251,9 @@ function SalesChart({ data }: { data: any[] }) {
         const height = (point.sales / maxSales) * 100;
         return (
           <div key={point.date} className="flex flex-col items-center gap-2 w-full">
-            <div className={cn("w-full rounded-t-lg transition-all duration-500", height > 60 ? "bg-brand-blue" : "bg-gray-200")} style={{ height: `${height}%` }} />
+            <div className={cn("w-full rounded-t-lg transition-all duration-500", height > 60 ? "bg-lime" : "bg-gray-200")} style={{ height: `${height}%` }} />
             <span className="text-xs text-gray-500">{point.date}</span>
-            <span className="text-xs font-medium text-navy-900">${point.sales}</span>
+            <span className="text-xs font-medium text-deep-green">${point.sales}</span>
           </div>
         );
       })}
@@ -273,12 +273,12 @@ function OrderTypeChart({ data }: { data: any[] }) {
               <div className={cn("w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium", "bg-gray-100 text-gray-600")}>
                 {item.type.charAt(0)}
               </div>
-              <span className="text-sm font-medium text-navy-900">{item.type}</span>
+              <span className="text-sm font-medium text-deep-green">{item.type}</span>
             </div>
             <div className="flex-1 h-1.5 bg-gray-200 rounded mx-4 overflow-hidden">
-              <div className="h-full bg-brand-blue" style={{ width: `${pct}%` }} />
+              <div className="h-full bg-lime" style={{ width: `${pct}%` }} />
             </div>
-            <span className="text-sm font-medium text-navy-900 text-right w-16">
+            <span className="text-sm font-medium text-deep-green text-right w-16">
               {item.count} ({pct.toFixed(0)}%)
             </span>
           </div>

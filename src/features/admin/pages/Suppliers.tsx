@@ -22,10 +22,10 @@ export default function Suppliers() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Supplier Management</h1>
+          <h1 className="text-2xl font-bold text-deep-green">Supplier Management</h1>
           <p className="text-gray-600">Manage suppliers and purchasing relationships</p>
         </div>
-        <Button onClick={() => {}} className="bg-navy-900 text-white flex items-center gap-2">
+        <Button onClick={() => {}} className="bg-deep-green text-white flex items-center gap-2">
           <Plus className="h-4 w-4" /> Add Supplier
         </Button>
       </div>
@@ -51,11 +51,11 @@ export default function Suppliers() {
           <tbody className="divide-y divide-gray-100">
             {filtered.map((s) => (
               <tr key={s.id} className="hover:bg-gray-50 transition-colors">
-                <td className="py-4 text-sm font-medium text-navy-900">{s.name}</td>
+                <td className="py-4 text-sm font-medium text-deep-green">{s.name}</td>
                 <td className="py-4 text-sm text-gray-600">{s.category}</td>
                 <td className="py-4 text-sm text-gray-600">{s.contactName}</td>
                 <td className="py-4 text-sm text-gray-600">{s.phone}</td>
-                <td className="py-4 text-sm font-medium text-navy-900 text-right">{formatCurrency(s.totalPurchases)}</td>
+                <td className="py-4 text-sm font-medium text-deep-green text-right">{formatCurrency(s.totalPurchases)}</td>
                 <td className="py-4 text-sm text-gray-600 text-right">{s.lastOrderAt ? new Date(s.lastOrderAt).toLocaleDateString() : "—"}</td>
                 <td className="py-4 text-sm text-right">
                   <Badge variant="success" size="sm">Active</Badge>

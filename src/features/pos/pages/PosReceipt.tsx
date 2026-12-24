@@ -20,7 +20,7 @@ export default function PosReceipt() {
     return (
       <div className="max-w-2xl mx-auto py-8 text-center">
         <p className="text-gray-500 mb-4">No recent order found.</p>
-        <Link to="/pos" className="text-brand-blue hover:underline">← Back to POS</Link>
+        <Link to="/pos" className="text-deep-green hover:underline">← Back to POS</Link>
       </div>
     );
   }
@@ -34,16 +34,16 @@ export default function PosReceipt() {
   return (
     <div className="max-w-2xl mx-auto py-8">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-xl font-bold text-navy-900">Receipt Preview</h1>
-        <Link to="/pos" className="text-sm text-brand-blue hover:underline">← Back to POS</Link>
+        <h1 className="text-xl font-bold text-deep-green">Receipt Preview</h1>
+        <Link to="/pos" className="text-sm text-deep-green hover:underline">← Back to POS</Link>
       </div>
 
       <div className="bg-white border border-gray-200 rounded-xl p-8 print:shadow-none">
         <div className="text-center mb-6">
-          <div className="w-16 h-16 rounded-full bg-navy-900 flex items-center justify-center text-white font-bold text-2xl mx-auto mb-4">
+          <div className="w-16 h-16 rounded-full bg-deep-green flex items-center justify-center text-white font-bold text-2xl mx-auto mb-4">
             H
           </div>
-          <h2 className="text-xl font-bold text-navy-900">Harbor &amp; Hearth</h2>
+          <h2 className="text-xl font-bold text-deep-green">Harbor &amp; Hearth</h2>
           <p className="text-sm text-gray-500">1247 Seaport Boulevard, Boston, MA 02210</p>
           <p className="text-sm text-gray-500">+1 (617) 555-0142</p>
         </div>
@@ -117,7 +117,7 @@ export default function PosReceipt() {
             <span className="text-gray-600">Service Charge</span>
             <span>{formatCurrency(lastOrder.serviceCharge)}</span>
           </div>
-          <div className="flex justify-between text-lg font-bold text-navy-900">
+          <div className="flex justify-between text-lg font-bold text-deep-green">
             <span>Total</span>
             <span>{formatCurrency(total)}</span>
           </div>

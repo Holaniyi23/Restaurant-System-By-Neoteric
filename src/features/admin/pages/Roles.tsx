@@ -22,10 +22,10 @@ export default function Roles() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Roles & Permissions</h1>
+          <h1 className="text-2xl font-bold text-deep-green">Roles & Permissions</h1>
           <p className="text-gray-600">Define staff roles and control system access</p>
         </div>
-        <Button onClick={() => {}} className="bg-navy-900 text-white flex items-center gap-2">
+        <Button onClick={() => {}} className="bg-deep-green text-white flex items-center gap-2">
           <Plus className="h-4 w-4" /> Add Role
         </Button>
       </div>
@@ -39,7 +39,7 @@ export default function Roles() {
                   {role.name.charAt(0)}
                 </div>
                 <div>
-                  <div className="text-lg font-bold text-navy-900">{role.name}</div>
+                  <div className="text-lg font-bold text-deep-green">{role.name}</div>
                   <div className="text-xs text-gray-500">{role.permissions.length} permissions</div>
                 </div>
               </div>
@@ -65,17 +65,17 @@ export default function Roles() {
       </div>
 
       <div className="mt-8">
-        <h3 className="text-lg font-bold text-navy-900 mb-4">Permission Groups</h3>
+        <h3 className="text-lg font-bold text-deep-green mb-4">Permission Groups</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {PERMISSION_GROUPS.map((group) => (
             <Card key={group.name} className="p-4">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
-                  <div className="h-6 w-6 rounded-full bg-gray-100 flex items-center justify-center text-sm font-medium text-navy-900">
+                  <div className="h-6 w-6 rounded-full bg-gray-100 flex items-center justify-center text-sm font-medium text-deep-green">
                     {group.name.charAt(0)}
                   </div>
                   <div>
-                    <div className="text-sm font-medium text-navy-900">{group.name}</div>
+                    <div className="text-sm font-medium text-deep-green">{group.name}</div>
                     <div className="text-xs text-gray-500">{group.description}</div>
                   </div>
                 </div>

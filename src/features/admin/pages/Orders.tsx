@@ -28,10 +28,10 @@ export default function Orders() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Order Management</h1>
+          <h1 className="text-2xl font-bold text-deep-green">Order Management</h1>
           <p className="text-gray-600">View and manage all restaurant orders</p>
         </div>
-        <Button onClick={() => {}} className="bg-navy-900 text-white flex items-center gap-2">
+        <Button onClick={() => {}} className="bg-deep-green text-white flex items-center gap-2">
           <Plus className="h-4 w-4" /> New Order
         </Button>
       </div>
@@ -87,7 +87,7 @@ export default function Orders() {
             ) : (
               filtered.map((order) => (
                 <tr key={order.id} className="hover:bg-gray-50 transition-colors">
-                  <td className="py-4 text-sm font-medium text-navy-900">
+                  <td className="py-4 text-sm font-medium text-deep-green">
                     #{order.orderNumber}
                   </td>
                   <td className="py-4 text-sm text-gray-900">{order.customerName}</td>
@@ -102,7 +102,7 @@ export default function Orders() {
                   <td className="py-4 text-sm text-gray-600">
                     {order.paymentMethod ? order.paymentMethod : "Pending"}
                   </td>
-                  <td className="py-4 text-sm font-medium text-navy-900 text-right">
+                  <td className="py-4 text-sm font-medium text-deep-green text-right">
                     {formatCurrency(order.total)}
                   </td>
                   <td className="py-4 text-sm text-gray-500">
@@ -123,9 +123,9 @@ export default function Orders() {
       <div className="flex items-center justify-between py-4 border-t border-gray-200">
         <span className="text-sm text-gray-600">{filtered.length} orders</span>
         <div className="flex items-center gap-2 text-sm text-gray-600">
-          <button className="text-navy-900 hover:underline">1</button>
+          <button className="text-deep-green hover:underline">1</button>
           <span>of 3</span>
-          <button className="text-gray-400 hover:text-navy-900">Next</button>
+          <button className="text-gray-400 hover:text-deep-green">Next</button>
         </div>
       </div>
     </div>

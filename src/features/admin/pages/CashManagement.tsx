@@ -20,12 +20,12 @@ export default function CashManagement() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Cash Management</h1>
+          <h1 className="text-2xl font-bold text-deep-green">Cash Management</h1>
           <p className="text-gray-600">Track cash drawers, floats, and shift summaries</p>
         </div>
         <div className="flex gap-2">
           <Button onClick={() => {}} variant="outline">Open Register</Button>
-          <Button onClick={() => {}} className="bg-navy-900 text-white flex items-center gap-2">
+          <Button onClick={() => {}} className="bg-deep-green text-white flex items-center gap-2">
             <Plus className="h-4 w-4" /> Cash Out
           </Button>
         </div>
@@ -41,11 +41,11 @@ export default function CashManagement() {
         </Card>
         <Card className="p-6">
           <div className="text-xs font-medium text-gray-500 uppercase mb-1">Opening Float</div>
-          <div className="text-2xl font-bold text-navy-900">{formatCurrency(550.00)}</div>
+          <div className="text-2xl font-bold text-deep-green">{formatCurrency(550.00)}</div>
         </Card>
         <Card className="p-6">
           <div className="text-xs font-medium text-gray-500 uppercase mb-1">Expected Cash</div>
-          <div className="text-2xl font-bold text-navy-900">{formatCurrency(expectedCash)}</div>
+          <div className="text-2xl font-bold text-deep-green">{formatCurrency(expectedCash)}</div>
         </Card>
         <Card className="p-6">
           <div className="text-xs font-medium text-gray-500 uppercase mb-1">Cash Variance</div>
@@ -73,10 +73,10 @@ export default function CashManagement() {
           <tbody className="divide-y divide-gray-100">
             {todayOrders.map((o) => (
               <tr key={o.id} className="hover:bg-gray-50 transition-colors">
-                <td className="py-4 text-sm font-medium text-navy-900">Sale</td>
+                <td className="py-4 text-sm font-medium text-deep-green">Sale</td>
                 <td className="py-4 text-sm text-gray-600">#{o.orderNumber}</td>
                 <td className="py-4 text-sm text-gray-600 capitalize">{o.paymentMethod}</td>
-                <td className="py-4 text-sm font-medium text-navy-900 text-right">{formatCurrency(o.total)}</td>
+                <td className="py-4 text-sm font-medium text-deep-green text-right">{formatCurrency(o.total)}</td>
                 <td className="py-4 text-sm text-gray-600">{o.staffName}</td>
                 <td className="py-4 text-sm text-gray-500">{new Date(o.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</td>
               </tr>
@@ -86,7 +86,7 @@ export default function CashManagement() {
       </div>
 
       <div className="mt-8 p-6 bg-gray-50 rounded-xl border border-gray-200">
-        <h3 className="text-lg font-bold text-navy-900 mb-4">Shift Reports</h3>
+        <h3 className="text-lg font-bold text-deep-green mb-4">Shift Reports</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
             <div className="text-sm font-medium text-gray-500 uppercase mb-2">X-Report (Current Shift)</div>

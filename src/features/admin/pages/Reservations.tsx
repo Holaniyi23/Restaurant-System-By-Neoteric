@@ -24,10 +24,10 @@ export default function Reservations() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Reservations</h1>
+          <h1 className="text-2xl font-bold text-deep-green">Reservations</h1>
           <p className="text-gray-600">Manage table reservations and bookings</p>
         </div>
-        <Button onClick={() => {}} className="bg-navy-900 text-white flex items-center gap-2">
+        <Button onClick={() => {}} className="bg-deep-green text-white flex items-center gap-2">
           <Plus className="h-4 w-4" /> New Reservation
         </Button>
       </div>
@@ -65,7 +65,7 @@ export default function Reservations() {
             ) : (
               filtered.map((res) => (
                 <tr key={res.id} className="hover:bg-gray-50 transition-colors">
-                  <td className="py-4 text-sm font-medium text-navy-900">{res.customerName}</td>
+                  <td className="py-4 text-sm font-medium text-deep-green">{res.customerName}</td>
                   <td className="py-4 text-sm text-gray-600">{res.date} at {res.time}</td>
                   <td className="py-4 text-sm text-gray-600">{res.partySize} guests</td>
                   <td className="py-4 text-sm text-gray-600">{res.tableNumber || "Unassigned"}</td>
@@ -85,7 +85,7 @@ export default function Reservations() {
       </div>
 
       <div className="mt-8">
-        <h3 className="text-lg font-bold text-navy-900 mb-4">Reservation Calendar</h3>
+        <h3 className="text-lg font-bold text-deep-green mb-4">Reservation Calendar</h3>
         <div className="grid grid-cols-7 gap-1 p-4 bg-gray-50 rounded-xl border border-gray-200">
           {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
             <div key={day} className="text-center text-sm font-medium text-gray-500">{day}</div>
@@ -93,7 +93,7 @@ export default function Reservations() {
           {Array.from({ length: 28 }).map((_, i) => (
             <div key={i} className={cn(
               "h-10 rounded-lg flex items-center justify-center text-sm cursor-pointer transition-colors",
-              i === 20 ? "bg-brand-blue text-white" : "bg-white border border-gray-200 text-gray-600 hover:bg-gray-100"
+              i === 20 ? "bg-lime text-white" : "bg-white border border-gray-200 text-gray-600 hover:bg-gray-100"
             )}>
               {i === 20 ? "21" : i + 1}
             </div>

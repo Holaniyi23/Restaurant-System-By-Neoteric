@@ -56,20 +56,24 @@ export function AdminLayout() {
       {/* Sidebar */}
       <aside
         className={cn(
-          "fixed md:relative z-50 md:z-auto h-full w-64 bg-navy-900 text-white flex flex-col transition-transform duration-300",
+          "fixed md:relative z-50 md:z-auto h-full w-64 bg-deep-green text-warm-cream flex flex-col transition-transform duration-300",
           sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
         )}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-700 flex-shrink-0">
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-full bg-brand-blue flex items-center justify-center text-white font-bold text-sm">
-              H
+        <div className="flex items-center justify-between px-6 py-4 border-b border-deep-green/30 flex-shrink-0">
+          <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center justify-center rounded-full bg-white p-1">
+              <img
+                src="/assets/brand/Harbor%20%26%20Hearth%20Brand%20Identity%20logo.png"
+                alt="Harbor & Hearth"
+                className="h-8 w-auto shrink-0 object-contain"
+              />
             </div>
-            <span className="text-xl font-bold tracking-tight">Harbor &amp; Hearth</span>
+            <span className="text-xl font-bold tracking-tight text-warm-cream">Harbor &amp; Hearth</span>
           </div>
           <button
             onClick={() => setSidebarOpen(false)}
-            className="md:hidden p-1 text-white hover:bg-gray-600 rounded"
+            className="md:hidden p-1 text-warm-cream hover:bg-deep-green/20 rounded"
           >
             <X className="h-5 w-5" />
           </button>
@@ -85,8 +89,8 @@ export function AdminLayout() {
                 className={cn(
                   "flex items-center gap-3 w-full px-4 py-3 rounded-lg text-sm font-medium transition-colors",
                   isActive(item.href)
-                    ? "bg-brand-blue text-white"
-                    : "text-gray-300 hover:bg-gray-700 hover:text-white"
+                    ? "bg-lime text-deep-green"
+                    : "text-[#b9ad99] hover:bg-deep-green/20 hover:text-warm-cream"
                 )}
               >
                 <Icon className="h-5 w-5" />
@@ -96,16 +100,16 @@ export function AdminLayout() {
           })}
         </nav>
 
-        <div className="flex-shrink-0 p-4 border-t border-gray-700">
+        <div className="flex-shrink-0 p-4 border-t border-deep-green/30">
           <div className="flex items-center gap-3 px-4 py-2">
-            <div className="h-8 w-8 rounded-full bg-gray-600 flex items-center justify-center text-white text-xs">
+            <div className="h-8 w-8 rounded-full bg-deep-green/20 flex items-center justify-center text-warm-cream text-xs">
               DR
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-sm font-semibold text-white truncate">Daniel Reyes</div>
-              <div className="text-xs text-gray-400 truncate">Owner</div>
+              <div className="text-sm font-semibold text-warm-cream truncate">Daniel Reyes</div>
+              <div className="text-xs text-[#b9ad99] truncate">Owner</div>
             </div>
-            <button className="p-1 text-gray-400 hover:text-white">
+            <button className="p-1 text-[#b9ad99] hover:text-warm-cream">
               <Settings className="h-5 w-5" />
             </button>
           </div>
@@ -115,33 +119,33 @@ export function AdminLayout() {
       {/* Main content */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Mobile header */}
-        <div className="md:hidden flex items-center gap-3 px-4 py-3 border-b border-gray-200 bg-white">
+        <div className="md:hidden flex items-center gap-3 px-4 py-3 border-b border-deep-green/20 bg-white">
           <button
             onClick={() => setSidebarOpen(true)}
-            className="p-2 text-gray-600 hover:text-navy-900"
+            className="p-2 text-[#4a4438] hover:text-deep-green"
             aria-label="Open sidebar"
           >
             <Menu className="h-5 w-5" />
           </button>
-          <span className="text-lg font-bold text-navy-900">Harbor &amp; Hearth</span>
+          <span className="text-lg font-bold text-deep-green">Harbor &amp; Hearth</span>
         </div>
 
-        <header className="flex items-center justify-between px-8 py-5 border-b border-gray-200 bg-white">
+        <header className="flex items-center justify-between px-8 py-5 border-b border-deep-green/20 bg-white">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
-              <Search className="h-4 w-4 text-gray-400" />
+              <Search className="h-4 w-4 text-[#7c7163]" />
               <input
                 type="text"
                 placeholder="Search..."
-                className="ml-2 text-sm border-b border-gray-300 focus:border-brand-blue py-1 outline-none w-48"
+                className="ml-2 text-sm border-b border-[#7c7163] focus:border-deep-green py-1 outline-none w-48"
               />
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <button className="p-2 text-gray-400 hover:text-navy-900">
+            <button className="p-2 text-[#7c7163] hover:text-deep-green">
               <Bell className="h-5 w-5" />
             </button>
-            <div className="h-8 w-8 rounded-full bg-navy-900 flex items-center justify-center text-white font-bold text-sm">
+            <div className="h-8 w-8 rounded-full bg-deep-green flex items-center justify-center text-warm-cream font-bold text-sm">
               DR
             </div>
           </div>

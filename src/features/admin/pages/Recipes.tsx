@@ -17,10 +17,10 @@ export default function Recipes() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Recipe Management</h1>
+          <h1 className="text-2xl font-bold text-deep-green">Recipe Management</h1>
           <p className="text-gray-600">Connect menu items to ingredients and track usage</p>
         </div>
-        <Button onClick={() => {}} className="bg-navy-900 text-white flex items-center gap-2">
+        <Button onClick={() => {}} className="bg-deep-green text-white flex items-center gap-2">
           <Plus className="h-4 w-4" /> Add Recipe
         </Button>
       </div>
@@ -35,7 +35,7 @@ export default function Recipes() {
           <Card key={item.id} className="p-4">
             <div className="flex items-center justify-between mb-3">
               <div>
-                <h3 className="text-lg font-bold text-navy-900">{item.name}</h3>
+                <h3 className="text-lg font-bold text-deep-green">{item.name}</h3>
                 <p className="text-sm text-gray-500">Recipe for {item.name}</p>
               </div>
               <Badge variant="outline" size="sm">
@@ -46,13 +46,13 @@ export default function Recipes() {
               {item.ingredients.map((ing, idx) => (
                 <div key={idx} className="flex items-center gap-2 p-2 rounded-lg bg-gray-50 border border-gray-100">
                   <span className="text-sm text-gray-600">{ing}</span>
-                  <span className="ml-auto text-xs font-medium text-brand-blue">0.2 lb</span>
+                  <span className="ml-auto text-xs font-medium text-deep-green">0.2 lb</span>
                 </div>
               ))}
             </div>
             <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between text-sm">
               <span className="text-gray-500">Total ingredient cost:</span>
-              <span className="font-medium text-navy-900">{formatCurrency(item.basePrice * 0.3)}</span>
+              <span className="font-medium text-deep-green">{formatCurrency(item.basePrice * 0.3)}</span>
             </div>
           </Card>
         ))}

@@ -149,7 +149,7 @@ export default function PosCart() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold text-navy-900">Order Cart</h1>
+        <h1 className="text-xl font-bold text-deep-green">Order Cart</h1>
         <div className="flex gap-2">
           <button
             onClick={() => setShowHeldOrders(!showHeldOrders)}
@@ -166,7 +166,7 @@ export default function PosCart() {
               key={order.id}
               onClick={() => handleOrderTypeChange(order.id)}
               className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
-                orderType === order.id ? "bg-navy-900 text-white" : "bg-white border border-gray-200 text-gray-700 hover:bg-gray-100"
+                orderType === order.id ? "bg-deep-green text-white" : "bg-white border border-gray-200 text-gray-700 hover:bg-gray-100"
               }`}
             >
               {order.label}
@@ -177,7 +177,7 @@ export default function PosCart() {
 
       {showHeldOrders && heldOrders.length > 0 && (
         <div className="bg-white border border-gray-200 rounded-xl p-4">
-          <h3 className="font-bold text-navy-900 mb-3">Held Orders</h3>
+          <h3 className="font-bold text-deep-green mb-3">Held Orders</h3>
           <div className="space-y-2">
             {heldOrders.map((ho: any) => (
               <div key={ho.id} className="flex items-center justify-between p-3 border border-gray-100 rounded-lg">
@@ -188,7 +188,7 @@ export default function PosCart() {
                 <div className="flex gap-2">
                   <button
                     onClick={() => handleRecallOrder(ho)}
-                    className="px-3 py-1 text-sm bg-navy-900 text-white rounded-lg hover:bg-navy-800"
+                    className="px-3 py-1 text-sm bg-deep-green text-white rounded-lg hover:bg-deep-green"
                   >
                     Recall
                   </button>
@@ -218,7 +218,7 @@ export default function PosCart() {
                 disabled={table.status !== "available"}
                 className={`px-3 py-2 rounded-lg text-sm font-medium border transition-colors ${
                   selectedTable === table.id
-                    ? "bg-navy-900 text-white border-navy-900"
+                    ? "bg-deep-green text-white border-deep-green"
                     : table.status === "available"
                     ? "bg-white border-gray-200 text-gray-700 hover:border-gray-300"
                     : "bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed"
@@ -236,7 +236,7 @@ export default function PosCart() {
         <div className="lg:col-span-2">
           <div className="bg-white border border-gray-200 rounded-xl">
             <div className="p-4 border-b border-gray-200 flex items-center justify-between">
-              <h2 className="font-bold text-navy-900">Items ({cart.items.length})</h2>
+              <h2 className="font-bold text-deep-green">Items ({cart.items.length})</h2>
               {cart.items.length > 0 && (
                 <button onClick={handleClearCart} className="text-sm text-red-500 hover:text-red-700 font-medium">
                   Clear Cart
@@ -247,7 +247,7 @@ export default function PosCart() {
               {cart.items.length === 0 ? (
                 <div className="text-center text-gray-500 py-8">
                   <p className="text-gray-400 mb-2">Your cart is empty</p>
-                  <Link to="/pos" className="text-brand-blue text-sm hover:underline">Go back to menu</Link>
+                  <Link to="/pos" className="text-deep-green text-sm hover:underline">Go back to menu</Link>
                 </div>
               ) : (
                 cart.items.map((item) => (
@@ -272,7 +272,7 @@ export default function PosCart() {
                         <Plus className="h-3 w-3" />
                       </button>
                     </div>
-                    <div className="text-sm font-bold text-navy-900 w-20 text-right">{formatCurrency(item.subtotal * item.quantity)}</div>
+                    <div className="text-sm font-bold text-deep-green w-20 text-right">{formatCurrency(item.subtotal * item.quantity)}</div>
                     <button onClick={() => removeFromCart(item.id)} className="p-1 text-gray-400 hover:text-red-500 ml-2">
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -285,7 +285,7 @@ export default function PosCart() {
 
         <div className="lg:col-span-1">
           <div className="bg-white border border-gray-200 rounded-xl p-4 space-y-4">
-            <h2 className="font-bold text-navy-900">Order Summary</h2>
+            <h2 className="font-bold text-deep-green">Order Summary</h2>
             <div className="space-y-2">
               <div className="flex justify-between text-sm">
                 <span className="text-gray-600">Subtotal</span>
@@ -358,7 +358,7 @@ export default function PosCart() {
               </div>
             </div>
             <div className="border-t border-gray-200 pt-4">
-              <div className="flex justify-between text-lg font-bold text-navy-900">
+              <div className="flex justify-between text-lg font-bold text-deep-green">
                 <span>Total</span>
                 <span>{formatCurrency(total)}</span>
               </div>
@@ -373,7 +373,7 @@ export default function PosCart() {
             </div>
             <Button
               onClick={handleProceed}
-              className="w-full bg-navy-900 text-white"
+              className="w-full bg-deep-green text-white"
               disabled={cart.items.length === 0}
             >
               <CreditCard className="h-4 w-4 mr-2" /> Proceed to Payment

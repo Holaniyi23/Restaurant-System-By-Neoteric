@@ -25,10 +25,10 @@ export default function Expenses() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Expenses</h1>
+          <h1 className="text-2xl font-bold text-deep-green">Expenses</h1>
           <p className="text-gray-600">Track restaurant expenses and spending</p>
         </div>
-        <Button onClick={() => {}} className="bg-navy-900 text-white flex items-center gap-2">
+        <Button onClick={() => {}} className="bg-deep-green text-white flex items-center gap-2">
           <Plus className="h-4 w-4" /> Add Expense
         </Button>
       </div>
@@ -36,19 +36,19 @@ export default function Expenses() {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
         <Card className="p-6">
           <div className="text-xs font-medium text-gray-500 uppercase mb-1">Total This Month</div>
-          <div className="text-2xl font-bold text-navy-900">{formatCurrency(total)}</div>
+          <div className="text-2xl font-bold text-deep-green">{formatCurrency(total)}</div>
         </Card>
         <Card className="p-6">
           <div className="text-xs font-medium text-gray-500 uppercase mb-1">Expense Count</div>
-          <div className="text-2xl font-bold text-navy-900">{filtered.length}</div>
+          <div className="text-2xl font-bold text-deep-green">{filtered.length}</div>
         </Card>
         <Card className="p-6">
           <div className="text-xs font-medium text-gray-500 uppercase mb-1">Average Expense</div>
-          <div className="text-2xl font-bold text-navy-900">{filtered.length > 0 ? formatCurrency(total / filtered.length) : "$0.00"}</div>
+          <div className="text-2xl font-bold text-deep-green">{filtered.length > 0 ? formatCurrency(total / filtered.length) : "$0.00"}</div>
         </Card>
         <Card className="p-6">
           <div className="text-xs font-medium text-gray-500 uppercase mb-1">Categories</div>
-          <div className="text-2xl font-bold text-navy-900">4</div>
+          <div className="text-2xl font-bold text-deep-green">4</div>
         </Card>
       </div>
 
@@ -83,8 +83,8 @@ export default function Expenses() {
               <tr key={e.id} className="hover:bg-gray-50 transition-colors">
                 <td className="py-4 text-sm text-gray-600">{e.date}</td>
                 <td className="py-4 text-sm text-gray-600">{e.category}</td>
-                <td className="py-4 text-sm font-medium text-navy-900">{e.description}</td>
-                <td className="py-4 text-sm font-medium text-navy-900 text-right">-{formatCurrency(e.amount)}</td>
+                <td className="py-4 text-sm font-medium text-deep-green">{e.description}</td>
+                <td className="py-4 text-sm font-medium text-deep-green text-right">-{formatCurrency(e.amount)}</td>
                 <td className="py-4 text-sm text-gray-600 capitalize">{e.paymentMethod}</td>
                 <td className="py-4 text-sm text-gray-600 text-right">{e.staffName}</td>
               </tr>
@@ -94,7 +94,7 @@ export default function Expenses() {
       </div>
 
       <div className="mt-8 p-6 bg-gray-50 rounded-xl border border-gray-200">
-        <h3 className="text-lg font-bold text-navy-900 mb-4">Expense Summary by Category</h3>
+        <h3 className="text-lg font-bold text-deep-green mb-4">Expense Summary by Category</h3>
         <div className="space-y-3">
           {["Utilities", "Rent", "Marketing", "Supplies"].map((cat) => {
             const catTotal = EXPENSES.filter((e) => e.category === cat).reduce((s, e) => s + e.amount, 0);
@@ -108,9 +108,9 @@ export default function Expenses() {
                   <span className="text-sm text-gray-600">{cat}</span>
                 </div>
                 <div className="flex-1 h-1.5 bg-gray-200 rounded mx-4 overflow-hidden">
-                  <div className="h-full bg-brand-blue" style={{ width: `${pct}%` }} />
+                  <div className="h-full bg-lime" style={{ width: `${pct}%` }} />
                 </div>
-                <span className="text-sm font-medium text-navy-900 text-right w-20">{formatCurrency(catTotal)}</span>
+                <span className="text-sm font-medium text-deep-green text-right w-20">{formatCurrency(catTotal)}</span>
               </div>
             );
           })}

@@ -20,10 +20,10 @@ export default function Shifts() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Shifts</h1>
+          <h1 className="text-2xl font-bold text-deep-green">Shifts</h1>
           <p className="text-gray-600">Manage staff shifts and time tracking</p>
         </div>
-        <Button onClick={() => {}} className="bg-navy-900 text-white flex items-center gap-2">
+        <Button onClick={() => {}} className="bg-deep-green text-white flex items-center gap-2">
           <Plus className="h-4 w-4" /> Open Shift
         </Button>
       </div>
@@ -31,19 +31,19 @@ export default function Shifts() {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
         <Card className="p-6">
           <div className="text-xs font-medium text-gray-500 uppercase mb-1">Active Shifts</div>
-          <div className="text-2xl font-bold text-navy-900">{activeShifts.length}</div>
+          <div className="text-2xl font-bold text-deep-green">{activeShifts.length}</div>
         </Card>
         <Card className="p-6">
           <div className="text-xs font-medium text-gray-500 uppercase mb-1">Completed Today</div>
-          <div className="text-2xl font-bold text-navy-900">{completedShifts.length}</div>
+          <div className="text-2xl font-bold text-deep-green">{completedShifts.length}</div>
         </Card>
         <Card className="p-6">
           <div className="text-xs font-medium text-gray-500 uppercase mb-1">Total Hours</div>
-          <div className="text-2xl font-bold text-navy-900">48h</div>
+          <div className="text-2xl font-bold text-deep-green">48h</div>
         </Card>
         <Card className="p-6">
           <div className="text-xs font-medium text-gray-500 uppercase mb-1">Pending Clock-outs</div>
-          <div className="text-2xl font-bold text-navy-900">{activeShifts.length}</div>
+          <div className="text-2xl font-bold text-deep-green">{activeShifts.length}</div>
         </Card>
       </div>
 
@@ -68,12 +68,12 @@ export default function Shifts() {
           <tbody className="divide-y divide-gray-100">
             {SHIFTS.map((s) => (
               <tr key={s.id} className="hover:bg-gray-50 transition-colors">
-                <td className="py-4 text-sm font-medium text-navy-900">{s.staffName}</td>
+                <td className="py-4 text-sm font-medium text-deep-green">{s.staffName}</td>
                 <td className="py-4 text-sm text-gray-600 capitalize">{getRoleFromStaff(s.staffId, staff)}</td>
                 <td className="py-4 text-sm text-gray-600">{s.date}</td>
                 <td className="py-4 text-sm text-gray-600">{s.openTime}</td>
                 <td className="py-4 text-sm text-gray-600">{s.closeTime || "—"}</td>
-                <td className="py-4 text-sm font-medium text-navy-900 text-right">{formatCurrency(s.openingFloat)}</td>
+                <td className="py-4 text-sm font-medium text-deep-green text-right">{formatCurrency(s.openingFloat)}</td>
                 <td className="py-4 text-sm">
                   <Badge variant={s.status === "open" ? "success" : "default"} size="sm">{s.status}</Badge>
                 </td>

@@ -12,12 +12,12 @@ const POINTS = [
 
 export function DiningExperience() {
   return (
-    <section id="experience" className="bg-[#1e2923] py-20 text-[#f7f1e6] sm:py-28">
+    <section id="experience" className="bg-deep-green py-20 text-warm-cream sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#e3c3a0]">04 · The Experience</p>
-            <h2 className="mt-4 max-w-xl font-serif text-4xl leading-tight tracking-tight text-[#fbf6eb] sm:text-5xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-lime">04 · The Experience</p>
+            <h2 className="mt-4 max-w-xl font-serif text-4xl leading-tight tracking-tight text-warm-cream sm:text-5xl">
               A room that invites you to stay.
             </h2>
             <p className="mt-5 max-w-lg text-base leading-7 text-[#d8cdba]">
@@ -28,13 +28,13 @@ export function DiningExperience() {
 
             <div className="mt-8 space-y-5">
               {POINTS.map((point) => (
-                <div key={point.title} className="flex gap-4 border-t border-white/10 pt-5">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 text-[#e3c3a0]">
+                <div key={point.title} className="flex gap-4 border-t border-warm-cream/10 pt-5">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-warm-cream/20 bg-warm-cream/10 text-lime">
                     <point.icon className="h-4 w-4" />
                   </span>
                   <div>
-                    <h3 className="font-serif text-xl text-[#fbf6eb]">{point.title}</h3>
-                    <p className="mt-1 text-sm leading-6 text-[#c9bead]">{point.body}</p>
+                    <h3 className="font-serif text-xl text-warm-cream">{point.title}</h3>
+                    <p className="mt-1 text-sm leading-6 text-[#b9ad99]">{point.body}</p>
                   </div>
                 </div>
               ))}
@@ -42,7 +42,7 @@ export function DiningExperience() {
 
             <Link
               to="/reservations"
-              className="group mt-9 inline-flex items-center gap-2 text-sm font-semibold text-[#f0d3b8] underline-offset-4 hover:underline"
+              className="group mt-9 inline-flex items-center gap-2 text-sm font-semibold text-lime underline-offset-4 hover:underline"
             >
               Reserve a table
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -53,17 +53,17 @@ export function DiningExperience() {
             <SiteImage
               src={DINING_IMAGE}
               alt="A spread of dishes prepared at Harbor & Hearth"
-              className="col-span-2 aspect-[16/10]"
+              className="col-span-2 aspect-[16/10] rounded-xl border border-deep-green/40"
             />
             <SiteImage
               src={DINING_INTERIOR_IMAGE}
               alt="The dining room at Harbor & Hearth"
-              className="aspect-[4/5]"
+              className="aspect-[4/5] rounded-lg border border-deep-green/40"
             />
             <SiteImage
               src={MENU_IMAGES.item_008}
               alt="Truffle fries served in a small dish"
-              className="aspect-[4/5]"
+              className="aspect-[4/5] rounded-lg border border-deep-green/40"
             />
           </div>
         </div>

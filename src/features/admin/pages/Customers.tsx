@@ -23,10 +23,10 @@ export default function Customers() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Customer Management</h1>
+          <h1 className="text-2xl font-bold text-deep-green">Customer Management</h1>
           <p className="text-gray-600">Manage customer directory and loyalty program</p>
         </div>
-        <Button onClick={() => {}} className="bg-navy-900 text-white flex items-center gap-2">
+        <Button onClick={() => {}} className="bg-deep-green text-white flex items-center gap-2">
           <Plus className="h-4 w-4" /> Add Customer
         </Button>
       </div>
@@ -54,11 +54,11 @@ export default function Customers() {
               <tr key={c.id} className="hover:bg-gray-50 transition-colors">
                 <td className="py-4">
                   <div className="flex items-center gap-3">
-                    <div className="h-8 w-8 rounded-full bg-navy-900 flex items-center justify-center text-white text-sm font-medium">
+                    <div className="h-8 w-8 rounded-full bg-deep-green flex items-center justify-center text-white text-sm font-medium">
                       {c.firstName[0]}{c.lastName[0]}
                     </div>
                     <div>
-                      <div className="text-sm font-medium text-navy-900">{c.firstName} {c.lastName}</div>
+                      <div className="text-sm font-medium text-deep-green">{c.firstName} {c.lastName}</div>
                       <div className="text-xs text-gray-500">{c.email}</div>
                     </div>
                   </div>
@@ -69,8 +69,8 @@ export default function Customers() {
                     {c.loyaltyTier}
                   </Badge>
                 </td>
-                <td className="py-4 text-sm font-medium text-navy-900">{c.loyaltyPoints}</td>
-                <td className="py-4 text-sm font-medium text-navy-900 text-right">{formatCurrency(c.totalSpent)}</td>
+                <td className="py-4 text-sm font-medium text-deep-green">{c.loyaltyPoints}</td>
+                <td className="py-4 text-sm font-medium text-deep-green text-right">{formatCurrency(c.totalSpent)}</td>
                 <td className="py-4 text-sm text-gray-600 text-right">{c.orderCount}</td>
                 <td className="py-4 text-right">
                   <Button size="sm" variant="outline" onClick={() => {}}>

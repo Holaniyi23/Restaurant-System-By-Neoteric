@@ -164,18 +164,18 @@ export default function PosPayment() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold text-navy-900">Payment</h1>
-        <Link to="/pos/cart" className="text-sm text-brand-blue hover:underline">← Back to Cart</Link>
+        <h1 className="text-xl font-bold text-deep-green">Payment</h1>
+        <Link to="/pos/cart" className="text-sm text-deep-green hover:underline">← Back to Cart</Link>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">
         <div className="bg-white border border-gray-200 rounded-xl p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-bold text-navy-900">Payment Method</h2>
+            <h2 className="font-bold text-deep-green">Payment Method</h2>
             <button
               onClick={() => setSplitMode(!splitMode)}
               className={`text-sm px-3 py-1 rounded-lg border transition-colors ${
-                splitMode ? "bg-navy-900 text-white border-navy-900" : "bg-white border-gray-200 text-gray-700"
+                splitMode ? "bg-deep-green text-white border-deep-green" : "bg-white border-gray-200 text-gray-700"
               }`}
             >
               {splitMode ? "Split Mode ON" : "Split Payment"}
@@ -232,7 +232,7 @@ export default function PosPayment() {
                   placeholder="Amount"
                   className="flex-1"
                 />
-                <Button onClick={handleAddSplitPayment} className="bg-navy-900 text-white">
+                <Button onClick={handleAddSplitPayment} className="bg-deep-green text-white">
                   <Plus className="h-4 w-4" />
                 </Button>
               </div>
@@ -288,7 +288,7 @@ export default function PosPayment() {
 
           <div className="mt-6">
             <Button
-              className="w-full bg-navy-900 text-white"
+              className="w-full bg-deep-green text-white"
               onClick={handleProcessPayment}
               disabled={processing || cart.items.length === 0}
             >
@@ -298,7 +298,7 @@ export default function PosPayment() {
         </div>
 
         <div className="bg-white border border-gray-200 rounded-xl p-6">
-          <h2 className="font-bold text-navy-900 mb-4">Order Summary</h2>
+          <h2 className="font-bold text-deep-green mb-4">Order Summary</h2>
           <div className="space-y-3">
             {cart.items.map((item) => (
               <div key={item.id} className="flex items-center justify-between text-sm">
@@ -326,7 +326,7 @@ export default function PosPayment() {
                 <span>{formatCurrency(serviceCharge)}</span>
               </div>
             )}
-            <div className="border-t border-gray-200 pt-2 flex justify-between text-lg font-bold text-navy-900">
+            <div className="border-t border-gray-200 pt-2 flex justify-between text-lg font-bold text-deep-green">
               <span>Amount Due</span>
               <span>{formatCurrency(total)}</span>
             </div>

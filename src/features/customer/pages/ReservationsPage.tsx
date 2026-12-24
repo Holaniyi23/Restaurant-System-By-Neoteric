@@ -80,31 +80,31 @@ export default function ReservationsPage() {
 
   if (submitted) {
     return (
-      <div className="bg-[#f8f2e8]">
+      <div className="bg-white">
         <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm font-medium text-[#5d5549] hover:text-[#1e2923]">
+          <Link to="/" className="inline-flex items-center gap-2 text-sm font-medium text-[#4a4438] hover:text-lime">
             <ArrowLeft className="h-4 w-4" /> Back to home
           </Link>
 
-          <div className="mt-10 border border-[#d8c7ae] bg-[#fbf7ee] p-6 sm:p-10">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#4e6b57] text-white">
+          <div className="mt-10 border border-deep-green/20 p-6 sm:p-10 text-[#1a1814]">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-deep-green text-warm-cream">
               <CheckCircle2 className="h-7 w-7" />
             </div>
-            <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8a5a36]">Demo request received</p>
-            <h1 className="mt-3 font-serif text-4xl leading-tight text-[#1e2923]">Thank you. Your request is in.</h1>
-            <p className="mt-4 text-base leading-7 text-[#554d41]">
+            <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-terracotta">Demo request received</p>
+            <h1 className="mt-3 font-serif text-4xl leading-tight text-[#1a1814]">Thank you. Your request is in.</h1>
+            <p className="mt-4 text-base leading-7 text-[#4a4438]">
               This is a demo reservation request, not a confirmed booking. The restaurant would normally
               respond to confirm the table. No email or call was sent.
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
-              <div className="border border-[#dfd2bf] bg-white p-4">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8a7a66]">Request</p>
-                <p className="mt-2 font-mono text-sm text-[#1e2923]">{submitted.id}</p>
+              <div className="border border-deep-green/20 p-4 bg-deep-green/5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#a99e8c]">Request</p>
+                <p className="mt-2 font-mono text-sm text-[#1a1814]">{submitted.id}</p>
               </div>
-              <div className="border border-[#dfd2bf] bg-white p-4">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8a7a66]">Date &amp; time</p>
-                <p className="mt-2 text-sm font-medium text-[#1e2923]">
+              <div className="border border-deep-green/20 p-4 bg-deep-green/5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#a99e8c]">Date &amp; time</p>
+                <p className="mt-2 text-sm font-medium text-[#1a1814]">
                   {new Date(`${submitted.date}T${submitted.time}`).toLocaleString("en-US", {
                     weekday: "short",
                     month: "short",
@@ -114,17 +114,19 @@ export default function ReservationsPage() {
                   })}
                 </p>
               </div>
-              <div className="border border-[#dfd2bf] bg-white p-4">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8a7a66]">Party size</p>
-                <p className="mt-2 text-sm font-medium text-[#1e2923]">
+              <div className="border border-deep-green/20 p-4 bg-deep-green/5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#a99e8c]">Party size</p>
+                <p className="mt-2 text-sm font-medium text-[#1a1814]">
                   {submitted.partySize} {submitted.partySize === 1 ? "guest" : "guests"}
                 </p>
               </div>
             </div>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button onClick={() => setSubmitted(null)}>Make another request</Button>
-              <Button variant="outline" onClick={() => (window.location.href = "/")}>
+              <Button onClick={() => setSubmitted(null)} className="bg-lime text-deep-green hover:bg-lime/90">
+                Make another request
+              </Button>
+              <Button variant="outline" onClick={() => (window.location.href = "/")} className="border-deep-green/30 text-[#1a1814] hover:bg-deep-green/10">
                 Back to home
               </Button>
             </div>
@@ -135,25 +137,25 @@ export default function ReservationsPage() {
   }
 
   return (
-    <div className="bg-[#f8f2e8]">
+    <div className="bg-white">
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <Link to="/" className="inline-flex items-center gap-2 text-sm font-medium text-[#5d5549] hover:text-[#1e2923]">
+        <Link to="/" className="inline-flex items-center gap-2 text-sm font-medium text-[#4a4438] hover:text-lime">
           <ArrowLeft className="h-4 w-4" /> Back to home
         </Link>
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8a5a36]">Reservations</p>
-            <h1 className="mt-4 font-serif text-4xl leading-tight tracking-tight text-[#1e2923] sm:text-5xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-terracotta">Reservations</p>
+            <h1 className="mt-4 font-serif text-4xl leading-tight tracking-tight text-[#1a1814] sm:text-5xl">
               Save a seat for your next visit.
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-7 text-[#554d41]">
+            <p className="mt-5 max-w-xl text-base leading-7 text-[#4a4438]">
               Tell us when you would like to come and how many people will be with you. This demo form
               creates a local reservation request; it does not send a booking confirmation.
             </p>
 
             {error && (
-              <p role="alert" className="mt-4 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+              <p role="alert" className="mt-4 border border-terracotta/30 bg-terracotta/10 px-4 py-3 text-sm text-terracotta">
                 {error}
               </p>
             )}
@@ -168,7 +170,7 @@ export default function ReservationsPage() {
                     value={form.name}
                     onChange={(event) => update("name", event.target.value)}
                     placeholder="Your full name"
-                    className="mt-2"
+                    className="mt-2 border-deep-green/30 bg-warm-cream text-[#1a1814] placeholder:text-[#4a4438] focus:border-lime"
                     required
                   />
                 </div>
@@ -181,7 +183,7 @@ export default function ReservationsPage() {
                     value={form.phone}
                     onChange={(event) => update("phone", event.target.value)}
                     placeholder="(617) 555-0123"
-                    className="mt-2"
+                    className="mt-2 border-deep-green/30 bg-warm-cream text-[#1a1814] placeholder:text-[#4a4438] focus:border-lime"
                     required
                   />
                 </div>
@@ -194,7 +196,7 @@ export default function ReservationsPage() {
                     value={form.email}
                     onChange={(event) => update("email", event.target.value)}
                     placeholder="you@example.com"
-                    className="mt-2"
+                    className="mt-2 border-deep-green/30 bg-warm-cream text-[#1a1814] placeholder:text-[#4a4438] focus:border-lime"
                   />
                 </div>
                 <div>
@@ -205,7 +207,7 @@ export default function ReservationsPage() {
                     min={localDate()}
                     value={form.date}
                     onChange={(event) => update("date", event.target.value)}
-                    className="mt-2"
+                    className="mt-2 border-deep-green/30 bg-warm-cream text-[#1a1814] placeholder:text-[#4a4438] focus:border-lime"
                     required
                   />
                 </div>
@@ -215,7 +217,7 @@ export default function ReservationsPage() {
                     id="time"
                     value={form.time}
                     onChange={(event) => update("time", event.target.value)}
-                    className="mt-2 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                    className="mt-2 flex h-10 w-full rounded-md border border-deep-green/30 bg-warm-cream px-3 py-2 text-sm text-[#1a1814] focus:border-lime"
                   >
                     {TIMES.map((time) => (
                       <option key={time} value={time}>
@@ -233,7 +235,7 @@ export default function ReservationsPage() {
                     max={12}
                     value={form.partySize}
                     onChange={(event) => update("partySize", Number(event.target.value))}
-                    className="mt-2"
+                    className="mt-2 border-deep-green/30 bg-warm-cream text-[#1a1814] placeholder:text-[#4a4438] focus:border-lime"
                     required
                   />
                 </div>
@@ -244,55 +246,55 @@ export default function ReservationsPage() {
                     value={form.notes}
                     onChange={(event) => update("notes", event.target.value)}
                     placeholder="Allergies, seating preferences, or a special occasion"
-                    className="mt-2"
+                    className="mt-2 border-deep-green/30 bg-warm-cream text-[#1a1814] placeholder:text-[#4a4438] focus:border-lime"
                   />
                 </div>
               </div>
 
-              <Button type="submit" size="lg" className="w-full sm:w-auto">
+              <Button type="submit" size="lg" className="w-full sm:w-auto bg-lime text-deep-green hover:bg-lime/90">
                 Submit demo request
               </Button>
             </form>
           </div>
 
-          <aside className="border border-[#d8c7ae] bg-[#fbf7ee] p-6 sm:p-8">
+          <aside className="border border-deep-green/20 p-6 sm:p-8 text-[#1a1814]">
             <div className="flex items-center gap-3">
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-[#1e2923] text-[#f0d3b8]">
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-deep-green text-warm-cream">
                 <CalendarDays className="h-5 w-5" />
               </span>
               <div>
-                <h2 className="font-serif text-2xl text-[#1e2923]">Good to know</h2>
-                <p className="text-sm text-[#5d5549]">A few details before you request a table.</p>
+                <h2 className="font-serif text-2xl text-[#1a1814]">Good to know</h2>
+                <p className="text-sm text-[#4a4438]">A few details before you request a table.</p>
               </div>
             </div>
 
             <ul className="mt-6 space-y-4 text-sm">
-              <li className="flex gap-3 border-t border-[#e0d3c1] pt-4">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#8a5a36]" />
+              <li className="flex gap-3 border-t border-deep-green/20 pt-4">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-terracotta" />
                 <span>
-                  <span className="font-medium text-[#1e2923]">Service hours.</span>{" "}
+                  <span className="font-medium text-[#1a1814]">Service hours.</span>{" "}
                   Lunch and dinner service daily, with a later finish on weekends.
                 </span>
               </li>
-              <li className="flex gap-3 border-t border-[#e0d3c1] pt-4">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#8a5a36]" />
+              <li className="flex gap-3 border-t border-deep-green/20 pt-4">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-terracotta" />
                 <span>
-                  <span className="font-medium text-[#1e2923]">Need to change something?</span>{" "}
+                  <span className="font-medium text-[#1a1814]">Need to change something?</span>{" "}
                   Call {RESTAURANT.phone}. This demo does not place the request with the restaurant.
                 </span>
               </li>
-              <li className="flex gap-3 border-t border-[#e0d3c1] pt-4">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#8a5a36]" />
+              <li className="flex gap-3 border-t border-deep-green/20 pt-4">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-terracotta" />
                 <span>
-                  <span className="font-medium text-[#1e2923]">Large parties.</span>{" "}
+                  <span className="font-medium text-[#1a1814]">Large parties.</span>{" "}
                   For groups above 12, please call the restaurant directly.
                 </span>
               </li>
             </ul>
 
-            <div className="mt-6 border-t border-[#e0d3c1] pt-5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8a7a66]">Demo notice</p>
-              <p className="mt-2 text-xs leading-5 text-[#7c7163]">
+            <div className="mt-6 border-t border-deep-green/20 pt-5">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#a99e8c]">Demo notice</p>
+              <p className="mt-2 text-xs leading-5 text-[#4a4438]">
                 Reservation requests are stored in this browser session's demo state. They are not a
                 confirmed booking and do not send email or phone notifications.
               </p>

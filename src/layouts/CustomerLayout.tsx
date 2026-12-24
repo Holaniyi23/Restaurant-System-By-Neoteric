@@ -30,7 +30,7 @@ function ScrollManager() {
 
 export function CustomerLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#f8f2e8] text-[#22201b]">
+    <div className="flex min-h-screen flex-col bg-white text-[#252018]">
       <SiteHeader />
       <ScrollManager />
       <main className="flex-1">

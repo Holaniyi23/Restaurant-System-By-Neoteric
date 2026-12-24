@@ -23,10 +23,10 @@ export default function Menu() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Menu Management</h1>
+          <h1 className="text-2xl font-bold text-deep-green">Menu Management</h1>
           <p className="text-gray-600">Manage your restaurant menu items and categories</p>
         </div>
-        <Button onClick={() => {}} className="bg-navy-900 text-white flex items-center gap-2">
+        <Button onClick={() => {}} className="bg-deep-green text-white flex items-center gap-2">
           <Plus className="h-4 w-4" /> Add Item
         </Button>
       </div>
@@ -50,7 +50,7 @@ export default function Menu() {
             return (
               <Card key={item.id} className="p-4 hover:shadow-md transition-shadow">
                 <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-lg font-bold text-navy-900">{item.name}</h3>
+                  <h3 className="text-lg font-bold text-deep-green">{item.name}</h3>
                   <Badge variant={item.isAvailable ? "success" : "destructive"} size="sm">
                     {item.isAvailable ? "Available" : "Unavailable"}
                   </Badge>
@@ -58,7 +58,7 @@ export default function Menu() {
                 <p className="text-sm text-gray-600 mb-3 line-clamp-2">{item.description}</p>
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-sm font-medium text-gray-900">{category?.name}</span>
-                  <span className="text-sm font-bold text-navy-900">{formatCurrency(item.basePrice)}</span>
+                  <span className="text-sm font-bold text-deep-green">{formatCurrency(item.basePrice)}</span>
                 </div>
                 <div className="flex items-center justify-between text-xs text-gray-500 mb-4">
                   <span>{item.prepTimeMinutes} min prep</span>

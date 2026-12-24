@@ -22,10 +22,10 @@ export default function Delivery() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Delivery Management</h1>
+          <h1 className="text-2xl font-bold text-deep-green">Delivery Management</h1>
           <p className="text-gray-600">Track delivery orders and driver assignments</p>
         </div>
-        <Button onClick={() => {}} className="bg-navy-900 text-white flex items-center gap-2">
+        <Button onClick={() => {}} className="bg-deep-green text-white flex items-center gap-2">
           <Truck className="h-4 w-4" /> New Delivery
         </Button>
       </div>
@@ -51,7 +51,7 @@ export default function Delivery() {
           <tbody className="divide-y divide-gray-100">
             {filtered.map((order) => (
               <tr key={order.id} className="hover:bg-gray-50 transition-colors">
-                <td className="py-4 text-sm font-medium text-navy-900">#{order.orderNumber}</td>
+                <td className="py-4 text-sm font-medium text-deep-green">#{order.orderNumber}</td>
                 <td className="py-4 text-sm text-gray-900">{order.customerName}</td>
                 <td className="py-4 text-sm text-gray-600">1247 Seaport Blvd, Boston, MA</td>
                 <td className="py-4 text-sm text-gray-600">Unassigned</td>
@@ -59,7 +59,7 @@ export default function Delivery() {
                 <td className="py-4 text-sm">
                   <Badge variant={order.status === "ready" ? "success" : order.status === "preparing" ? "warning" : "default"} size="sm">{order.status}</Badge>
                 </td>
-                <td className="py-4 text-sm font-medium text-navy-900 text-right">{formatCurrency(order.total)}</td>
+                <td className="py-4 text-sm font-medium text-deep-green text-right">{formatCurrency(order.total)}</td>
               </tr>
             ))}
           </tbody>
@@ -69,19 +69,19 @@ export default function Delivery() {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <Card className="p-6">
           <div className="text-xs font-medium text-gray-500 uppercase mb-1">Active Deliveries</div>
-          <div className="text-2xl font-bold text-navy-900">{filtered.filter((o) => o.status === "preparing" || o.status === "ready").length}</div>
+          <div className="text-2xl font-bold text-deep-green">{filtered.filter((o) => o.status === "preparing" || o.status === "ready").length}</div>
         </Card>
         <Card className="p-6">
           <div className="text-xs font-medium text-gray-500 uppercase mb-1">Completed Today</div>
-          <div className="text-2xl font-bold text-navy-900">{filtered.filter((o) => o.status === "completed").length}</div>
+          <div className="text-2xl font-bold text-deep-green">{filtered.filter((o) => o.status === "completed").length}</div>
         </Card>
         <Card className="p-6">
           <div className="text-xs font-medium text-gray-500 uppercase mb-1">Total Delivery Fees</div>
-          <div className="text-2xl font-bold text-navy-900">{formatCurrency(deliveryOrders.reduce((s, o) => s + o.deliveryFee, 0))}</div>
+          <div className="text-2xl font-bold text-deep-green">{formatCurrency(deliveryOrders.reduce((s, o) => s + o.deliveryFee, 0))}</div>
         </Card>
         <Card className="p-6">
           <div className="text-xs font-medium text-gray-500 uppercase mb-1">Drivers On Duty</div>
-          <div className="text-2xl font-bold text-navy-900">2</div>
+          <div className="text-2xl font-bold text-deep-green">2</div>
         </Card>
       </div>
     </div>

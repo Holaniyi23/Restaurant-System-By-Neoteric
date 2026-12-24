@@ -28,10 +28,10 @@ export default function AuditLogs() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Audit Logs</h1>
+          <h1 className="text-2xl font-bold text-deep-green">Audit Logs</h1>
           <p className="text-gray-600">View system activity and change history</p>
         </div>
-        <Button onClick={() => {}} className="bg-navy-900 text-white flex items-center gap-2">
+        <Button onClick={() => {}} className="bg-deep-green text-white flex items-center gap-2">
           <FileText className="h-4 w-4" /> Export Logs
         </Button>
       </div>
@@ -65,7 +65,7 @@ export default function AuditLogs() {
             {filtered.map((log) => (
               <tr key={log.id} className="hover:bg-gray-50 transition-colors">
                 <td className="py-4 text-sm text-gray-600">{formatDateTime(log.timestamp)}</td>
-                <td className="py-4 text-sm font-medium text-navy-900">{log.userName}</td>
+                <td className="py-4 text-sm font-medium text-deep-green">{log.userName}</td>
                 <td className="py-4 text-sm text-gray-600 capitalize">{log.action}</td>
                 <td className="py-4 text-sm text-gray-600 capitalize">{log.entity}</td>
                 <td className="py-4 text-sm text-gray-500 text-right font-mono">{log.entityId}</td>
@@ -77,7 +77,7 @@ export default function AuditLogs() {
       </div>
 
       <div className="mt-8 p-6 bg-gray-50 rounded-xl border border-gray-200">
-        <h3 className="text-lg font-bold text-navy-900 mb-4">About Audit Logs</h3>
+        <h3 className="text-lg font-bold text-deep-green mb-4">About Audit Logs</h3>
         <p className="text-gray-600 mb-4">
           Audit logs record all significant actions taken within the restaurant system. Each entry includes the user who performed the action, the entity affected, and a timestamp. This is critical for accountability and troubleshooting.
         </p>

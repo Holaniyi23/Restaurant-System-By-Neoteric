@@ -23,10 +23,10 @@ export default function Purchases() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Purchase Orders</h1>
+          <h1 className="text-2xl font-bold text-deep-green">Purchase Orders</h1>
           <p className="text-gray-600">Manage supplier purchase orders and receiving</p>
         </div>
-        <Button onClick={() => {}} className="bg-navy-900 text-white flex items-center gap-2">
+        <Button onClick={() => {}} className="bg-deep-green text-white flex items-center gap-2">
           <Plus className="h-4 w-4" /> New Purchase Order
         </Button>
       </div>
@@ -60,10 +60,10 @@ export default function Purchases() {
           <tbody className="divide-y divide-gray-100">
             {filtered.map((po) => (
               <tr key={po.id} className="hover:bg-gray-50 transition-colors">
-                <td className="py-4 text-sm font-medium text-navy-900">{po.id.toUpperCase()}</td>
+                <td className="py-4 text-sm font-medium text-deep-green">{po.id.toUpperCase()}</td>
                 <td className="py-4 text-sm text-gray-900">{po.supplierName}</td>
                 <td className="py-4 text-sm text-gray-600">{po.orderDate}</td>
-                <td className="py-4 text-sm font-medium text-navy-900 text-right">{formatCurrency(po.total)}</td>
+                <td className="py-4 text-sm font-medium text-deep-green text-right">{formatCurrency(po.total)}</td>
                 <td className="py-4 text-sm">
                   <Badge variant={po.status === "received" ? "success" : po.status === "sent" ? "default" : po.status === "draft" ? "outline" : "destructive"} size="sm">
                     {po.status}

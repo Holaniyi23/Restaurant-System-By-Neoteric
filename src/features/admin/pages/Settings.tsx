@@ -42,8 +42,8 @@ export default function Settings() {
                 className={cn(
                   "flex items-center gap-3 w-full px-4 py-3 rounded-xl text-sm transition-colors",
                   activeSection === id
-                    ? "bg-navy-900 text-white"
-                    : "text-gray-600 hover:bg-gray-100 hover:text-navy-900"
+                    ? "bg-deep-green text-white"
+                    : "text-gray-600 hover:bg-gray-100 hover:text-deep-green"
                 )}
               >
                 <section.icon className="h-4 w-4" />
@@ -57,7 +57,7 @@ export default function Settings() {
       <main className="flex-1">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-2xl font-bold text-navy-900">{getSectionTitle(activeSection)}</h1>
+            <h1 className="text-2xl font-bold text-deep-green">{getSectionTitle(activeSection)}</h1>
             <p className="text-gray-600">{getSectionDescription(activeSection)}</p>
           </div>
         </div>
@@ -190,7 +190,7 @@ function OpeningHours() {
           {days.map((day, i) => (
             <div key={day} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
               <div>
-                <div className="text-sm font-medium text-navy-900">{day}</div>
+                <div className="text-sm font-medium text-deep-green">{day}</div>
               </div>
               <div className="flex items-center gap-2">
                 <select className="py-1.5 px-2 rounded-lg border border-gray-300 bg-white text-sm">
@@ -231,7 +231,7 @@ function TaxConfiguration() {
             <Label>Tax Included in Prices</Label>
             <p className="text-sm text-gray-600">Whether menu prices already include tax.</p>
             <div className="mt-2 flex items-center gap-2">
-              <input type="checkbox" className="rounded text-brand-blue focus:ring-brand-blue" />
+              <input type="checkbox" className="rounded text-deep-green focus:ring-lime" />
               <span className="text-sm text-gray-600">Include tax in displayed prices</span>
             </div>
           </div>
@@ -274,7 +274,7 @@ function ServiceCharges() {
           <div>
             <Label>Allow Custom Tips</Label>
             <div className="mt-2 flex items-center gap-2">
-              <input type="checkbox" className="rounded text-brand-blue focus:ring-brand-blue" />
+              <input type="checkbox" className="rounded text-deep-green focus:ring-lime" />
               <span className="text-sm text-gray-600">Allow customers to add custom tips</span>
             </div>
           </div>
@@ -333,7 +333,7 @@ function PickupSettings() {
         <div className="space-y-6">
           <div>
             <Label>Pickup Instructions</Label>
-            <textarea className="w-full h-32 mt-2 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue focus:outline-none">
+            <textarea className="w-full h-32 mt-2 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-lime focus:outline-none">
               Please call when you arrive and we'll bring your order to the curbside.
             </textarea>
           </div>
@@ -344,7 +344,7 @@ function PickupSettings() {
           <div>
             <Label>Curbside Pickup Available</Label>
             <div className="mt-2 flex items-center gap-2">
-              <input type="checkbox" className="rounded text-brand-blue focus:ring-brand-blue" />
+              <input type="checkbox" className="rounded text-deep-green focus:ring-lime" />
               <span className="text-sm text-gray-600">Offer curbside pickup option</span>
             </div>
           </div>
@@ -365,7 +365,7 @@ function ReservationSettings() {
           <div>
             <Label>Reservations Enabled</Label>
             <div className="mt-2 flex items-center gap-2">
-              <input type="checkbox" className="rounded text-brand-blue focus:ring-brand-blue" checked />
+              <input type="checkbox" className="rounded text-deep-green focus:ring-lime" checked />
               <span className="text-sm text-gray-600">Allow customers to make reservations</span>
             </div>
           </div>
@@ -411,21 +411,21 @@ function ReceiptSettings() {
           <div>
             <Label>Show Item Modifiers</Label>
             <div className="mt-2 flex items-center gap-2">
-              <input type="checkbox" className="rounded text-brand-blue focus:ring-brand-blue" checked />
+              <input type="checkbox" className="rounded text-deep-green focus:ring-lime" checked />
               <span className="text-sm text-gray-600">Display selected modifiers on receipts</span>
             </div>
           </div>
           <div>
             <Label>Show Tax Breakdown</Label>
             <div className="mt-2 flex items-center gap-2">
-              <input type="checkbox" className="rounded text-brand-blue focus:ring-brand-blue" checked />
+              <input type="checkbox" className="rounded text-deep-green focus:ring-lime" checked />
               <span className="text-sm text-gray-600">Display tax as a separate line item</span>
             </div>
           </div>
           <div>
             <Label>Print Customer Copy</Label>
             <div className="mt-2 flex items-center gap-2">
-              <input type="checkbox" className="rounded text-brand-blue focus:ring-brand-blue" checked />
+              <input type="checkbox" className="rounded text-deep-green focus:ring-lime" checked />
               <span className="text-sm text-gray-600">Print a copy for the customer</span>
             </div>
           </div>
@@ -442,7 +442,7 @@ function PaymentConfiguration() {
   return (
     <Card>
       <div className="p-6">
-        <div className="bg-navy-900/50 rounded-lg p-6 border border-navy-700">
+        <div className="bg-deep-green/10 rounded-lg p-6 border border-deep-green">
           <h3 className="text-sm font-bold text-white mb-3">Payment Provider Setup</h3>
           <p className="text-sm text-gray-300 mb-4">
             Payment provider integration will be implemented in a future milestone. Raw card details are never collected or stored by this application.
@@ -478,28 +478,28 @@ function NotificationPreferences() {
           <div>
             <Label>Email Notifications</Label>
             <div className="mt-2 flex items-center gap-2">
-              <input type="checkbox" className="rounded text-brand-blue focus:ring-brand-blue" checked />
+              <input type="checkbox" className="rounded text-deep-green focus:ring-lime" checked />
               <span className="text-sm text-gray-600">Send email notifications for new orders</span>
             </div>
           </div>
           <div>
             <Label>SMS Notifications</Label>
             <div className="mt-2 flex items-center gap-2">
-              <input type="checkbox" className="rounded text-brand-blue focus:ring-brand-blue" />
+              <input type="checkbox" className="rounded text-deep-green focus:ring-lime" />
               <span className="text-sm text-gray-600">Send SMS notifications for new orders</span>
             </div>
           </div>
           <div>
             <Label>Order Alerts</Label>
             <div className="mt-2 flex items-center gap-2">
-              <input type="checkbox" className="rounded text-brand-blue focus:ring-brand-blue" checked />
+              <input type="checkbox" className="rounded text-deep-green focus:ring-lime" checked />
               <span className="text-sm text-gray-600">Notify staff when new orders arrive</span>
             </div>
           </div>
           <div>
             <Label>Low Stock Alerts</Label>
             <div className="mt-2 flex items-center gap-2">
-              <input type="checkbox" className="rounded text-brand-blue focus:ring-brand-blue" checked />
+              <input type="checkbox" className="rounded text-deep-green focus:ring-lime" checked />
               <span className="text-sm text-gray-600">Alert when inventory items run low</span>
             </div>
           </div>
@@ -529,15 +529,15 @@ function StaffSettings() {
             <Label>Require Manager Approval</Label>
             <div className="mt-2 space-y-2">
               <div className="flex items-center gap-2">
-                <input type="checkbox" className="rounded text-brand-blue focus:ring-brand-blue" checked />
+                <input type="checkbox" className="rounded text-deep-green focus:ring-lime" checked />
                 <span className="text-sm text-gray-600">For void orders</span>
               </div>
               <div className="flex items-center gap-2">
-                <input type="checkbox" className="rounded text-brand-blue focus:ring-brand-blue" checked />
+                <input type="checkbox" className="rounded text-deep-green focus:ring-lime" checked />
                 <span className="text-sm text-gray-600">For refunds</span>
               </div>
               <div className="flex items-center gap-2">
-                <input type="checkbox" className="rounded text-brand-blue focus:ring-brand-blue" />
+                <input type="checkbox" className="rounded text-deep-green focus:ring-lime" />
                 <span className="text-sm text-gray-600">For discounts above 10%</span>
               </div>
             </div>
@@ -559,7 +559,7 @@ function SecuritySettings() {
           <div>
             <Label>Two-Factor Authentication</Label>
             <div className="mt-2 flex items-center gap-2">
-              <input type="checkbox" className="rounded text-brand-blue focus:ring-brand-blue" />
+              <input type="checkbox" className="rounded text-deep-green focus:ring-lime" />
               <span className="text-sm text-gray-600">Require 2FA for all staff logins</span>
             </div>
           </div>
@@ -599,23 +599,23 @@ function BackupInformation() {
       <div className="p-6">
         <div className="space-y-6">
           <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
-            <h3 className="text-sm font-bold text-navy-900 mb-3">Backup Status</h3>
+            <h3 className="text-sm font-bold text-deep-green mb-3">Backup Status</h3>
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
                 <span className="text-gray-600">Last Backup</span>
-                <span className="font-medium text-navy-900">Dec 20, 2026 at 2:00 AM</span>
+                <span className="font-medium text-deep-green">Dec 20, 2026 at 2:00 AM</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-600">Backup Frequency</span>
-                <span className="font-medium text-navy-900">Daily</span>
+                <span className="font-medium text-deep-green">Daily</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-600">Backup Location</span>
-                <span className="font-medium text-navy-900">Secure Cloud Storage</span>
+                <span className="font-medium text-deep-green">Secure Cloud Storage</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-600">Next Scheduled Backup</span>
-                <span className="font-medium text-navy-900">Dec 22, 2026 at 2:00 AM</span>
+                <span className="font-medium text-deep-green">Dec 22, 2026 at 2:00 AM</span>
               </div>
             </div>
           </div>
@@ -635,7 +635,7 @@ function Integrations() {
   return (
     <Card>
       <div className="p-6">
-        <h3 className="text-lg font-bold text-navy-900 mb-6">Available Integrations</h3>
+        <h3 className="text-lg font-bold text-deep-green mb-6">Available Integrations</h3>
         <div className="space-y-4">
           {[
             { name: "QuickBooks", description: "Accounting software integration", status: "Coming Soon" },
@@ -647,7 +647,7 @@ function Integrations() {
           ].map((item) => (
             <div key={item.name} className="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
               <div>
-                <div className="text-sm font-medium text-navy-900">{item.name}</div>
+                <div className="text-sm font-medium text-deep-green">{item.name}</div>
                 <div className="text-xs text-gray-500">{item.description}</div>
               </div>
               <Badge variant="outline" size="sm">{item.status}</Badge>

@@ -22,10 +22,10 @@ export default function Inventory() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Inventory Management</h1>
+          <h1 className="text-2xl font-bold text-deep-green">Inventory Management</h1>
           <p className="text-gray-600">Track stock levels and supplier inventory</p>
         </div>
-        <Button onClick={() => {}} className="bg-navy-900 text-white flex items-center gap-2">
+        <Button onClick={() => {}} className="bg-deep-green text-white flex items-center gap-2">
           <Plus className="h-4 w-4" /> Add Item
         </Button>
       </div>
@@ -52,7 +52,7 @@ export default function Inventory() {
           <tbody className="divide-y divide-gray-100">
             {filtered.map((item) => (
               <tr key={item.id} className={cn("hover:bg-gray-50 transition-colors", item.isLowStock ? "bg-red-50" : "")}>
-                <td className="py-4 text-sm font-medium text-navy-900">{item.name}</td>
+                <td className="py-4 text-sm font-medium text-deep-green">{item.name}</td>
                 <td className="py-4 text-sm text-gray-600">{item.category}</td>
                 <td className={cn("py-4 text-sm text-center font-medium", item.isLowStock ? "text-red-600" : "text-gray-900")}>
                   {item.currentStock}
@@ -77,7 +77,7 @@ export default function Inventory() {
       </div>
 
       <div className="mt-8 p-6 bg-gray-50 rounded-xl border border-gray-200">
-        <h3 className="text-lg font-bold text-navy-900 mb-4">Quick Stock Adjustment</h3>
+        <h3 className="text-lg font-bold text-deep-green mb-4">Quick Stock Adjustment</h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <label className="block text-xs font-medium text-gray-500 uppercase mb-1">Item</label>
@@ -91,7 +91,7 @@ export default function Inventory() {
             <label className="block text-xs font-medium text-gray-500 uppercase mb-1">New Quantity</label>
             <Input type="number" className="w-full py-2 px-3 rounded-lg border border-gray-300" />
           </div>
-          <Button className="w-full bg-navy-900 text-white">Adjust Stock</Button>
+          <Button className="w-full bg-deep-green text-white">Adjust Stock</Button>
         </div>
       </div>
     </div>

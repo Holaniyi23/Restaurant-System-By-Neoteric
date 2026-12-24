@@ -95,7 +95,7 @@ export default function PosHome() {
   return (
     <div className="flex flex-col h-full">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-xl font-bold text-navy-900">New Order</h1>
+        <h1 className="text-xl font-bold text-deep-green">New Order</h1>
         <div className="flex items-center gap-2">
           <div className="flex gap-2">
             {[
@@ -108,7 +108,7 @@ export default function PosHome() {
                 key={order.id}
                 onClick={() => handleOrderTypeChange(order.id)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl font-medium text-sm transition-colors ${
-                  orderType === order.id ? "bg-navy-900 text-white" : "bg-white border border-gray-200 text-gray-700 hover:bg-gray-100"
+                  orderType === order.id ? "bg-deep-green text-white" : "bg-white border border-gray-200 text-gray-700 hover:bg-gray-100"
                 }`}
               >
                 <order.icon className="h-4 w-4" /> {order.label}
@@ -130,7 +130,7 @@ export default function PosHome() {
             <button
               onClick={() => setActiveCategory("all")}
               className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
-                activeCategory === "all" ? "bg-navy-900 text-white" : "bg-white border border-gray-200 text-gray-700 hover:bg-gray-100"
+                activeCategory === "all" ? "bg-deep-green text-white" : "bg-white border border-gray-200 text-gray-700 hover:bg-gray-100"
               }`}
             >
               All Items
@@ -140,7 +140,7 @@ export default function PosHome() {
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
                 className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
-                  activeCategory === cat.id ? "bg-navy-900 text-white" : "bg-white border border-gray-200 text-gray-700 hover:bg-gray-100"
+                  activeCategory === cat.id ? "bg-deep-green text-white" : "bg-white border border-gray-200 text-gray-700 hover:bg-gray-100"
                 }`}
               >
                 {cat.name}
@@ -165,13 +165,13 @@ export default function PosHome() {
                     }}
                   />
                 </div>
-                <div className="text-sm font-medium text-navy-900">{item.name}</div>
+                <div className="text-sm font-medium text-deep-green">{item.name}</div>
                 <div className="text-sm font-bold text-gray-900">{formatCurrency(item.basePrice)}</div>
                 {item.isSoldOut && (
                   <div className="text-xs text-red-500 font-medium mt-1">SOLD OUT</div>
                 )}
                 {(item.sizes.length > 0 || item.modifierGroups.length > 0) && (
-                  <div className="text-xs text-brand-blue font-medium mt-1">Customizable</div>
+                  <div className="text-xs text-deep-green font-medium mt-1">Customizable</div>
                 )}
               </button>
             ))}
@@ -181,7 +181,7 @@ export default function PosHome() {
         <div className="w-80 flex-shrink-0">
           <div className="bg-white border border-gray-200 rounded-xl h-full flex flex-col">
             <div className="p-4 border-b border-gray-200 flex items-center justify-between">
-              <h2 className="font-bold text-navy-900">Order</h2>
+              <h2 className="font-bold text-deep-green">Order</h2>
               <span className="text-sm text-gray-500">{cart.items.length} items</span>
             </div>
             <div className="flex-1 overflow-y-auto p-4">
@@ -232,7 +232,7 @@ export default function PosHome() {
               </div>
               <Button
                 onClick={() => navigate("/pos/cart")}
-                className="w-full bg-navy-900 text-white"
+                className="w-full bg-deep-green text-white"
                 disabled={cart.items.length === 0}
               >
                 View Cart / Proceed
@@ -247,7 +247,7 @@ export default function PosHome() {
         <div className="fixed inset-0 z-50 flex items-center justify-center">
           <div className="fixed inset-0 bg-black/50" onClick={() => setCustomizeItem(null)} />
           <div className="relative bg-white rounded-xl shadow-2xl w-full max-w-md p-6 z-10">
-            <h3 className="text-lg font-bold text-navy-900 mb-4">{customizeItem.name}</h3>
+            <h3 className="text-lg font-bold text-deep-green mb-4">{customizeItem.name}</h3>
             {customizeItem.sizes.length > 0 && (
               <div className="mb-4">
                 <label className="block text-sm font-medium text-gray-700 mb-2">Size</label>
@@ -258,7 +258,7 @@ export default function PosHome() {
                       onClick={() => setSelectedSize(size)}
                       className={`px-3 py-2 rounded-lg text-sm border transition-colors ${
                         selectedSize?.id === size.id
-                          ? "bg-navy-900 text-white border-navy-900"
+                          ? "bg-deep-green text-white border-deep-green"
                           : "bg-white border-gray-200 text-gray-700 hover:border-gray-300"
                       }`}
                     >
@@ -278,7 +278,7 @@ export default function PosHome() {
                       onClick={() => toggleModifier(opt.id)}
                       className={`px-3 py-2 rounded-lg text-sm border transition-colors ${
                         selectedModifiers.includes(opt.id)
-                          ? "bg-navy-900 text-white border-navy-900"
+                          ? "bg-deep-green text-white border-deep-green"
                           : "bg-white border-gray-200 text-gray-700 hover:border-gray-300"
                       }`}
                     >
@@ -292,7 +292,7 @@ export default function PosHome() {
               <Button variant="outline" onClick={() => setCustomizeItem(null)} className="flex-1">
                 Cancel
               </Button>
-              <Button onClick={handleCustomizeAdd} className="flex-1 bg-navy-900 text-white">
+              <Button onClick={handleCustomizeAdd} className="flex-1 bg-deep-green text-white">
                 Add to Cart
               </Button>
             </div>

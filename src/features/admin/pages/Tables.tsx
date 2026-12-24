@@ -22,10 +22,10 @@ export default function Tables() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Table Management</h1>
+          <h1 className="text-2xl font-bold text-deep-green">Table Management</h1>
           <p className="text-gray-600">Manage tables, sections, and floor layout</p>
         </div>
-        <Button onClick={() => {}} className="bg-navy-900 text-white flex items-center gap-2">
+        <Button onClick={() => {}} className="bg-deep-green text-white flex items-center gap-2">
           <Plus className="h-4 w-4" /> Add Table
         </Button>
       </div>
@@ -39,7 +39,7 @@ export default function Tables() {
         {["Main Dining", "Bar", "Patio"].map((area) => (
           <div key={area} className="col-span-1">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-navy-900">{area}</h3>
+              <h3 className="text-lg font-bold text-deep-green">{area}</h3>
               <span className="text-xs font-medium text-gray-500 uppercase">{filtered.filter(t => t.area === area).length} tables</span>
             </div>
             <div className="space-y-3">
@@ -53,7 +53,7 @@ export default function Tables() {
                   "bg-red-50 border-red-100"
                 )}>
                   <div>
-                    <div className="text-lg font-bold text-navy-900">Table {table.number}</div>
+                    <div className="text-lg font-bold text-deep-green">Table {table.number}</div>
                     <div className="text-xs text-gray-500">Capacity: {table.capacity} guests</div>
                   </div>
                   <Badge variant={table.status === "available" ? "success" : table.status === "occupied" ? "default" : table.status === "reserved" ? "warning" : "default"} size="sm">
@@ -67,7 +67,7 @@ export default function Tables() {
       </div>
 
       <div className="mt-8">
-        <h3 className="text-lg font-bold text-navy-900 mb-4">Floor Plan</h3>
+        <h3 className="text-lg font-bold text-deep-green mb-4">Floor Plan</h3>
         <div className="relative w-full h-80 bg-gray-50 rounded-xl border border-gray-200 p-8 flex flex-col items-center justify-center overflow-hidden">
           {tables.map((table) => (
             <div

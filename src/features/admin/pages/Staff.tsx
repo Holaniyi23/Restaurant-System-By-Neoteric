@@ -23,10 +23,10 @@ export default function Staff() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Staff Management</h1>
+          <h1 className="text-2xl font-bold text-deep-green">Staff Management</h1>
           <p className="text-gray-600">Manage staff directory, roles, and schedules</p>
         </div>
-        <Button onClick={() => {}} className="bg-navy-900 text-white flex items-center gap-2">
+        <Button onClick={() => {}} className="bg-deep-green text-white flex items-center gap-2">
           <Plus className="h-4 w-4" /> Add Staff Member
         </Button>
       </div>
@@ -57,7 +57,7 @@ export default function Staff() {
                       {s.firstName[0]}{s.lastName[0]}
                     </div>
                     <div>
-                      <div className="text-sm font-medium text-navy-900">{s.firstName} {s.lastName}</div>
+                      <div className="text-sm font-medium text-deep-green">{s.firstName} {s.lastName}</div>
                       <div className="text-xs text-gray-500">{s.email}</div>
                     </div>
                   </div>
@@ -69,7 +69,7 @@ export default function Staff() {
                     {s.clockedIn ? "Clocked In" : "Off Duty"}
                   </Badge>
                 </td>
-                <td className="py-4 text-sm font-medium text-navy-900 text-right">{formatCurrency(s.hourlyRate)}/hr</td>
+                <td className="py-4 text-sm font-medium text-deep-green text-right">{formatCurrency(s.hourlyRate)}/hr</td>
                 <td className="py-4 text-right">
                   <Button size="sm" variant="outline" onClick={() => {}}>
                     <User className="h-4 w-4 mr-1" /> Profile
