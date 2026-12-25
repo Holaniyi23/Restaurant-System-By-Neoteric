@@ -32,7 +32,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link to="/" className="group flex min-w-0 items-center gap-3" aria-label="Harbor and Hearth, home">
           <img
-              src="/assets/brand/Harbor%20%26%20Hearth%20Brand%20GreenBackground.png"
+              src="/assets/brand/Harbor & Hearth Brand GreenBackground.png"
               alt="Harbor & Hearth"
               className="h-10 w-auto shrink-0 object-contain"
             />

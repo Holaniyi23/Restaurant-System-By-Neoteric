@@ -7,7 +7,7 @@ export function KitchenLayout() {
       <header className="h-16 border-b border-deep-green/40 bg-deep-green/90 flex items-center justify-between px-8 z-20">
         <div className="flex items-center gap-3">
           <img
-              src="/assets/brand/Harbor%20%26%20Hearth%20Brand%20GreenBackground.png"
+              src="/assets/brand/Harbor & Hearth Brand GreenBackground.png"
               alt="Harbor & Hearth"
               className="h-8 w-auto shrink-0 object-contain"
             />

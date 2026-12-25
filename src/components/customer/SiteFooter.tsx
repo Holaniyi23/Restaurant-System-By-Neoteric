@@ -25,7 +25,7 @@ export function SiteFooter() {
           <div>
             <div className="flex items-center gap-3">
               <img
-                  src="/assets/brand/Harbor%20%26%20Hearth%20Brand%20GreenBackground.png"
+                  src="/assets/brand/Harbor & Hearth Brand GreenBackground.png"
                   alt="Harbor & Hearth"
                   className="h-10 w-auto shrink-0 object-contain"
                 />
