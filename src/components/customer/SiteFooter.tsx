@@ -24,13 +24,11 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.1fr_1.2fr]">
           <div>
             <div className="flex items-center gap-3">
-              <div className="flex shrink-0 items-center justify-center rounded-full bg-white p-1">
-                <img
-                  src="/assets/brand/Harbor%20%26%20Hearth%20Brand%20Identitylogo2.png"
+              <img
+                  src="/assets/brand/Harbor%20%26%20Hearth%20Brand%20GreenBackground.png"
                   alt="Harbor & Hearth"
                   className="h-10 w-auto shrink-0 object-contain"
                 />
-              </div>
               <span className="leading-none">
                 <span className="block font-serif text-xl tracking-tight text-warm-cream">Harbor &amp; Hearth</span>
                 <span className="mt-1 block text-[9px] font-medium uppercase tracking-[0.24em] text-[#a99e8c]">

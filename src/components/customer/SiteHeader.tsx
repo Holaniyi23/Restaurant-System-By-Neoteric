@@ -31,13 +31,11 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-deep-green/20 bg-deep-green/95 backdrop-blur-md">
       <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link to="/" className="group flex min-w-0 items-center gap-3" aria-label="Harbor and Hearth, home">
-          <div className="flex shrink-0 items-center justify-center rounded-full bg-white p-1">
-            <img
-              src="/assets/brand/Harbor%20%26%20Hearth%20Brand%20Identity%20logo.png"
+          <img
+              src="/assets/brand/Harbor%20%26%20Hearth%20Brand%20GreenBackground.png"
               alt="Harbor & Hearth"
               className="h-10 w-auto shrink-0 object-contain"
             />
-          </div>
           <span className="min-w-0 leading-none">
             <span className="block font-serif text-xl tracking-tight text-warm-cream">Harbor &amp; Hearth</span>
             <span className="mt-1 block text-[9px] font-medium uppercase tracking-[0.24em] text-[#d8cdba]">

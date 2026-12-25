@@ -62,13 +62,11 @@ export function AdminLayout() {
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-deep-green/30 flex-shrink-0">
           <div className="flex items-center gap-3">
-            <div className="flex shrink-0 items-center justify-center rounded-full bg-white p-1">
-              <img
-                src="/assets/brand/Harbor%20%26%20Hearth%20Brand%20Identity%20logo.png"
+            <img
+                src="/assets/brand/Harbor%20%26%20Hearth%20Brand%20GreenBackground.png"
                 alt="Harbor & Hearth"
                 className="h-8 w-auto shrink-0 object-contain"
               />
-            </div>
             <span className="text-xl font-bold tracking-tight text-warm-cream">Harbor &amp; Hearth</span>
           </div>
           <button
